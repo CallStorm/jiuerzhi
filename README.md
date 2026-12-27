@@ -38,8 +38,8 @@ An open-source, local-first personal AI agent that understands you better over t
 | 文档 | 内容 |
 | --- | --- |
 | [产品设计](docs/product.md) | 通用 Agent 的交互方式、主动行为与首版范围 |
-| [Bot 与会话设计](docs/sessions.md) | 主会话、专题管理、记忆共享与消息归属 |
-| [技术方案](docs/architecture.md) | 本地存储、长期记忆、文本搜索、任务执行与权限 |
+| [Bot 设计总览](docs/bot/README.md) | [会话](docs/bot/sessions.md) · [工作空间](docs/bot/workspace.md) · [记忆与检索](docs/bot/memory.md) · [Agent Runtime](docs/bot/runtime.md) |
+| [技术方案](docs/architecture.md) | 桌面架构、技术选型与评测方法 |
 | [八周原型计划](docs/roadmap.md) | 每周交付、验收场景和需要实测的取舍 |
 
 > 模型会更迭，记忆会沉淀，理解会加深。

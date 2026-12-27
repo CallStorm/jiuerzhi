@@ -1,6 +1,6 @@
-# Bot 与会话设计
+# 会话与消息归属
 
-[项目首页](../README.md) · [产品设计](product.md) · [技术方案](architecture.md) · [八周原型计划](roadmap.md)
+[Bot 设计总览](README.md) · [工作空间与文件](workspace.md) · [记忆与检索](memory.md) · [Agent Runtime](runtime.md)
 
 **V0.1 设计决定** · 每个 Bot 自动创建一条长期保留的主会话（Home Chat），用户可以按需创建多个专题会话（Topic Chat）。以下描述的是首版的目标行为。
 
