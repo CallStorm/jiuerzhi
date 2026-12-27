@@ -1,0 +1,507 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>久而知 · Bot</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:13px/1.6 system-ui,sans-serif;color:#20304b;overflow:hidden}main{display:flex;height:100vh;height:min(100dvh,680px);border:1px solid #dfe6ef;border-radius:14px;overflow:hidden;background:white}aside,article{display:flex;flex-direction:column;min-width:0}aside{width:205px;flex:none;background:#f5f8fc;padding:12px;border-right:1px solid #e5ebf4}article,section,.grow{flex:1;min-width:0}section,#list{overflow:auto;scrollbar-width:thin}button,input,textarea,select{font:inherit;color:inherit;border:none;background:none;border-radius:8px;padding:6px 9px;min-width:0}button,select{cursor:pointer}button:hover,.on{background:#e3eeff;color:#215fcc}input,textarea,select{border:1px solid #dce4ee;background:white;width:100%;outline-color:#4685ee}textarea{resize:none}header,nav,.row,footer{display:flex;align-items:center;gap:7px}header,nav{padding:8px 16px;border-bottom:1px solid #edf0f5}nav{padding-block:5px;overflow:auto;white-space:nowrap;scrollbar-width:none}nav button{padding:4px 10px;flex:none}small,footer,.muted{color:#72829b;font-size:12px}small{display:block}b{font-weight:600}.avatar{display:inline-grid;place-items:center;background:#dceaff;border-radius:12px;width:34px;height:34px;font-size:22px;flex:none}.bot{padding:10px 6px;margin:3px 0;border-radius:10px;cursor:pointer}.bot:hover{background:#e7effa}.bot span,.bot small,header b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bot button{padding:4px}.primary{background:#3376ed;color:white}.primary:hover{background:#235dcc;color:white}.brand{font-size:17px;letter-spacing:1px;margin:10px 0 16px}.brand i{font-style:normal;background:#3376ed;color:white;padding:0 6px;border-radius:8px}.wrap{width:min(94%,760px);margin:auto;padding:12px 0}.mine{background:#edf4ff;margin:12px 0 15px auto;max-width:84%;width:fit-content;padding:9px 14px;border-radius:13px 13px 3px 13px}.reply,.mine{overflow-wrap:anywhere;white-space:pre-wrap}.reply{margin:6px 0 10px;line-height:1.85}.file{border:1px solid #dee6f0;padding:10px;text-align:left;width:min(100%,340px);margin-bottom:6px}.file i{background:linear-gradient(145deg,#cde9ff 50%,#80b2fa 51%,#387aec);padding:10px;color:white;border-radius:7px}.composer{border:1px solid #cfdced;box-shadow:0 3px 14px #2d568810;padding:7px;border-radius:15px}.composer textarea{border:none;outline:none;display:block;height:44px}.composer select{width:auto;border:none;max-width:125px}.composer button{font-size:16px;padding:3px 9px}footer{padding:5px 4px 0;font-size:11px}dialog{color:inherit;border:none;border-radius:16px;padding:18px;width:min(465px,94vw);max-height:94vh;box-shadow:0 14px 70px #132e5e30;background:linear-gradient(#eff6ff,white 95px)}dialog::backdrop{background:#14274838}dialog h3{margin:0}dialog label{display:block;margin:12px 0}dialog input[type=checkbox]{width:auto;accent-color:#3376ed}dialog .actions{justify-content:flex-end;margin-top:15px}dialog .item{display:block;text-align:left;width:100%;overflow-wrap:anywhere}#mobile{display:none}summary{cursor:pointer}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:700px){aside{display:none}aside.show{display:flex;position:absolute;z-index:2;height:100%;box-shadow:4px 0 16px #2342}#mobile{display:block}header{gap:2px;padding:7px}header button{padding:5px}.hide{display:none}}@media(max-height:490px){.wrap{padding:5px 0}footer{display:none}.composer textarea{height:32px}}
+
+main{position:relative;height:100dvh;max-height:760px}
+#side{width:clamp(338px,31vw,430px);flex:none;display:flex;flex-direction:column;overflow:hidden;background:#fcfdff;border-left:1px solid #e2e9f3}
+#rail{display:flex;align-items:center;gap:2px;flex:1;justify-content:space-between}
+#rail button,#fold,#toggle,#search,#gear,.symbol{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:7px;color:#50627a;font-size:12px}
+#rail .on,#toggle.on{background:#e6efff;color:#205fce;font-weight:600}
+svg{width:17px;height:17px;flex:none}
+#side #head{padding:0 8px;gap:5px;background:#fff;height:59px;flex:none}
+#fold{margin-left:3px}
+#gear{background:#ffffffcf;border:1px solid #d9e5fa}
+#gear:hover,.symbol:hover{color:#2361d5;background:#edf3ff}
+#content .crumb{font-weight:600;margin-bottom:10px;overflow-wrap:anywhere}
+#content .profile{align-items:flex-start;padding:15px 12px;gap:10px;margin-bottom:12px}
+.profile b{font-size:15px}
+.profile small{margin-top:4px;white-space:pre-wrap}
+#content .line{padding:8px 2px}
+#content .jump{width:100%;border-radius:0;text-align:left}
+#content .jump:hover{background:#edf4ff;border-radius:6px}
+#content .jump small{text-align:right;flex:none}
+#content .tree{padding:6px 4px;width:100%;text-align:left;gap:8px;overflow-wrap:anywhere}
+.tree svg{color:#7589a6}
+.tree .indent{width:10px;color:#8294b0}
+#content input:not([type=checkbox]){background:#f2f5f9;border:1px solid transparent}
+#content input:focus{background:white;border-color:#a8c4fa}
+#content .apps{text-align:center;margin:38px auto 20px;max-width:270px}
+.apps p{color:#63748e;line-height:1.8}
+.apps .primary{padding:8px 16px;margin:5px 0 13px}
+.logo{border:1px solid #e2e9f2;box-shadow:0 2px 4px #13243f09;background:white;border-radius:10px;width:36px;height:36px;display:grid;place-items:center;font-size:16px;font-weight:700}
+#content .session{display:flex;align-items:flex-start;gap:9px}
+.session svg{margin-top:2px}
+.session .grow{overflow:hidden}
+.session b{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.session time{font-size:11px;color:#7a8aa0}
+#content .line select{width:auto;border:0;padding:2px;background:#edf3fb}
+#side[hidden]{display:none}
+#head{height:59px;padding:0 12px 0 16px;border-bottom:1px solid #edf0f5;flex:none;font-size:14px}
+#content{overflow:auto;padding:14px;scrollbar-width:thin;overflow-wrap:anywhere}
+#content h4{font-size:12px;color:#667a96;margin:16px 0 6px;font-weight:500}
+#content .line{padding:9px 0;border-bottom:1px solid #edf1f7}
+#content .tile{display:block;width:100%;text-align:left;margin:5px 0;padding:10px;overflow-wrap:anywhere}
+#content .tile small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:3px}
+#content label{cursor:pointer}
+#content input[type=checkbox]{width:30px;height:17px;border-radius:15px;border:0;appearance:none;background:#c3cfdf;padding:2px;cursor:pointer;flex:none}
+#content input[type=checkbox]:checked{background:#387bef}
+#content input[type=checkbox]:before{display:block;content:"";width:13px;height:13px;background:white;border-radius:50%}
+#content input[type=checkbox]:checked:before{transform:translateX(13px)}
+.profile{background:linear-gradient(125deg,#edf5ff,#f6f8ff);padding:14px 10px;border-radius:12px}
+#content .avatar{width:42px;height:42px;font-size:26px}
+#content textarea{min-height:76px}
+#content .row button{flex:none}
+#content .line small{flex:1}
+#content .group{display:flex;gap:3px;background:#f2f5fa;border-radius:9px;padding:3px}
+.group button{flex:1;padding:4px;font-size:12px}
+.group button.on{background:white;box-shadow:0 1px 4px #17315118}
+@media(max-width:1000px){aside{width:165px;padding:8px}.brand small{display:none}header{padding:7px}.composer select{max-width:96px}}
+@media(max-width:900px){#side{position:absolute;right:0;top:0;bottom:0;z-index:1;width:min(365px,100%);box-shadow:-8px 0 24px #27468116}aside.show{top:0;left:0;width:200px}}
+@media(max-width:480px){header #status{white-space:nowrap;font-size:10px}header .avatar{display:none}.composer .row{gap:2px}#usage{padding:3px}#messages .row{flex-wrap:wrap}}
+@media(max-width:345px){#rail button{padding:6px 4px}#rail svg{display:none}}
+#content.config{padding:8px 12px 16px;background:#f8faff}
+#content.config .crumb{position:sticky;top:-8px;background:#f8faff;z-index:1;display:block;width:100%;text-align:left;margin:0 0 5px;padding:8px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#content.config .profile{margin:0;padding:8px 10px;align-items:center}
+#content.config .avatar{width:30px;height:30px;font-size:18px}
+#content.config h4{margin:9px 4px 4px;color:#647693}
+#content.config .line{background:white;border-color:#edf1f6;padding:4px 10px;min-height:29px}
+#content.config .line:hover{background:#f0f5ff}
+#content.config h4+.line{border-radius:10px 10px 0 0}
+#content.config .line:has(+h4),#content.config .line:last-child{border-bottom:none;border-radius:0 0 10px 10px}
+#content.config .line small{font-size:11.5px}
+#content.config .line .grow{overflow-wrap:anywhere}
+#content.config .jump small{max-width:65%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#content.config .group{margin-bottom:10px;background:#eaf0fa}
+#content .note{padding:8px 3px;font-size:12px;line-height:1.65}
+#content .box{background:white;border:1px solid #e4ebf5;border-radius:12px;padding:10px;margin:8px 0}
+#content .pick{width:100%;text-align:left;padding:9px;display:flex;align-items:center;gap:8px}
+#content .pick.on{color:#1b60cb}
+#content .pick b{display:block}
+#content .pick small{margin-top:2px}
+#content .mini{padding:3px 5px;font-size:11px;color:#4266a3}
+#content .danger{color:#c63c50}
+#content .entry{padding:9px 0;border-bottom:1px solid #ecf0f5}
+#content .entry:last-child{border:none}
+#content .entry .row{margin-top:4px;gap:2px}
+#content input:disabled{opacity:.45;cursor:default}
+#content .configButton{width:100%;margin:8px 0}
+#content .modelList{max-height:245px;overflow:auto;scrollbar-width:thin;margin-top:7px}
+#content progress{width:55px;height:6px;accent-color:#3678ed}
+#content .modelList button{font-size:12px}
+#content .modelList small{font-size:11px}
+#content.config button:focus-visible{outline:2px solid #3678ed}
+#content.browse{flex:1}
+.treeMenu{position:fixed;z-index:20;width:158px;max-width:95vw;padding:5px;background:white;border:1px solid #e1e7f0;border-radius:12px;box-shadow:0 6px 28px #24395620}
+.treeMenu button{width:100%;padding:7px 10px;gap:10px}
+.treeMenu svg,.treeEdit svg{color:#527199}
+.treeMenu button:focus-visible{outline:1px solid #bdd5ff}
+.treeEdit{margin:4px 0;padding:6px;background:#edf4ff;border-radius:9px}
+.treeEdit input{flex:1}
+.treeEdit button{flex:none;padding:5px 6px}
+.treeEdit small{color:#b62c43}
+nav{min-width:0;flex:none}
+#newSession,.allSessions{position:sticky;background:white;color:#526784;box-shadow:-4px 0 5px white}
+#newSession{right:34px;font-size:16px;padding:2px 8px}
+.allSessions{right:0}
+#newSession:hover,#newSession[aria-expanded=true],.allSessions:hover{background:#edf4ff;color:#2262d1}
+.launch{position:fixed;z-index:8;width:min(324px,calc(100vw - 12px));padding:9px;overflow:auto;scrollbar-width:thin;border:1px solid #dfe6f0;background:#fff;border-radius:14px;box-shadow:0 10px 36px #152e5926;overflow-wrap:anywhere}
+.launch input{background:#f5f8fc;border:0;margin-bottom:5px}
+.launch .choice{width:100%;padding:7px;text-align:left}
+.launch .choice:hover,.launch .choice:focus-visible{background:#edf4ff}
+.launch .choice small{flex:none}
+.launch .caption{margin:5px 0 2px;padding:9px 7px 3px;border-top:1px solid #e6ebf3}
+.launch .badge{display:grid;place-items:center;width:25px;height:25px;flex:none;background:#e5efff;color:#326ac9;border-radius:8px;font-weight:600}
+.launch .choice:nth-of-type(3) .badge{background:#e1f6f1;color:#18816b}
+.launch .choice:nth-of-type(4) .badge{background:#ffede4;color:#be6434}
+.launch .reset{background:#d73c4d;color:white}
+.launch p{color:#62728a}
+</style>
+<main><aside><div class="row brand"><i>知</i><b class="grow">久而知</b><small>JiuErZhi</small></div><input id="filter" placeholder="搜索 Bot     ⌘ K"><div class="row" style="margin-top:12px"><small class="grow">我的 Bot</small><button id="plus">＋</button></div><div id="list"></div><button id="create" style="border:1px dashed #bdcde3;margin-top:8px;color:#326bc8">＋ 新建 Bot</button><small style="margin-top:auto;padding:12px 3px">●　本机工作空间</small></aside>
+<article><header><button id="mobile">☰</button><div class="avatar" id="face"></div><div class="grow" style="overflow:hidden"><b id="title">久而知</b><small id="status">在线 · Agent Runtime</small></div><button id="search" title="搜索消息" aria-label="搜索消息"></button><button id="toggle" aria-controls="side" aria-label="侧边栏" title="展开侧边栏" aria-expanded="false"></button></header><nav></nav><section><div class="wrap" id="messages"></div></section>
+<div class="wrap" style="margin:0 auto"><div class="composer"><textarea id="draft" placeholder="发消息，或添加文件…" rows="2"></textarea><div class="row"><button id="attach" title="添加文件">＋</button><input type="file" id="upload" hidden><small class="grow" id="attachment" style="overflow:hidden;white-space:nowrap"></small><select id="model"><option>自动选择</option><option>GPT</option><option>Claude</option><option>DeepSeek</option><option>本地模型</option></select><button id="usage" title="上下文用量" style="font-size:12px;color:#3978ed">◔ 32%</button><button class="primary" id="send" aria-label="发送">↑</button></div></div><footer>▣ 本机 · Mac　 /　<span id="folder"></span><span class="grow"></span>交互原型 · 模拟回复</footer></div></article>
+<div id="side" hidden><div class="row" id="head"><div id="rail" role="tablist" aria-label="Bot 侧栏"></div><button id="fold" title="收起侧边栏" aria-label="收起侧边栏"></button></div><div id="content" role="tabpanel"></div></div></main>
+<dialog><div class="row"><h3 class="grow"></h3><button id="close">✕</button></div><div id="panel"></div></dialog>
+<script>
+(function(){
+'use strict';
+const q=s=>document.querySelector(s),id=s=>document.getElementById(s),dlg=q('dialog'),panel=id('panel'),draft=id('draft');
+function el(tag,parent,text,cls){const n=document.createElement(tag);n.className=cls||'';n.textContent=text||'';parent.appendChild(n);return n}
+function btn(parent,t,fn,c){const n=el('button',parent,t,c);n.onclick=fn;return n}
+function popup(title){q('h3').textContent=title;panel.replaceChildren();if(!dlg.open)dlg.showModal()}
+function done(){dlg.close();render()}
+function field(parent,value,hint){const n=el('input',parent);n.value=value;n.placeholder=hint;return n}
+function ask(title,value,fn){popup(title);const n=field(panel,value,'请输入内容');const save=()=>{if(n.value.trim()){fn(n.value.trim());done()}};btn(el('div',panel,'','row actions'),'确定',save,'primary');n.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)save()};n.select()}
+function info(t,x){popup(t);el('pre',panel,x)}
+id('close').onclick=()=>dlg.close();
+let serial=0;
+function chat(name){return {name,time:new Date().toTimeString().slice(0,5),msg:[],draft:'',file:''}}
+function bot(name,icon,role){const home=chat('主会话');return {name,icon,role,home,current:home,tabs:[home],memory:[],dates:[],log:[],files:[],links:{},model:0,level:0,permission:0,frequency:'每天 03:00',approval:true,notify:true,failed:true,utilities:{},skills:{},mcp:[],path:'bot-'+String(++serial).padStart(3,'0'),enabled:true,compress:true,remember:true,read:true}}
+const bots=['久而知','学习助手','研究助手','写作助手'].map((name,i)=>bot(name,['🐰','🐱','🐻','🦊'][i],['整理个人资料，延续每一次思考。','拆解学习目标','整理调研资料','润色文章'][i]));
+let b=bots[0];
+const doc='Agent 学习路线.md',plan='第一周　搭建 Bot，保存和恢复会话。\n第二周　接入工具，处理权限与失败。\n第三周　管理长期记忆，验证跨会话召回。\n第四周　执行多步任务，用真实输入评测结果。';
+b.tabs.push(chat('Agent Runtime'),chat('产品设计'));b.files.push(doc);b.memory.push('偏好边学边做','每周安排一个实践任务');b.dates=[null,null];
+b.home.msg.push({me:true,text:'结合我之前收藏的资料，帮我整理一份 Agent 学习路线。'},{text:'结合你边学边做的习惯，我把学习路线拆成了四周。建议先做一个能持续对话的 Bot，再加入工具调用、记忆和任务执行。',plan:true});
+function choose(x){if(b!==x)group=0;b=x;b.unread=false;q('aside').classList.remove('show');render()}
+function list(){const box=id('list');box.replaceChildren();bots.filter(x=>x.name.toLowerCase().includes(id('filter').value.toLowerCase())).forEach(x=>{
+const r=el('div',box,'','row bot '+(b===x?'on':''));el('div',r,x.icon,'avatar');const s=el('span',r,(x.unread?'● ':'')+x.name,'grow');el('small',s,x.enabled?(x.current.msg.at(-1)?.text||x.role||'开始对话'):'已暂停');r.onclick=()=>choose(x);r.oncontextmenu=e=>e.preventDefault()})}
+let launcher=null,trigger=null;
+for(const t of b.tabs.slice(1))t.model=b.model;
+function dismiss(){
+ if(launcher){launcher.remove();launcher=null;trigger.setAttribute('aria-expanded','false');trigger=null}
+}
+document.addEventListener('pointerdown',e=>{if(launcher&&!launcher.contains(e.target)&&!trigger.contains(e.target))dismiss()});
+function newChat(anchor){
+ if(trigger===anchor){dismiss();return}
+ dismiss();closeTreeMenu();trigger=anchor;trigger.setAttribute('aria-expanded','true');
+ const card=launcher=el('div',q('main'),'','launch');card.setAttribute('aria-label','新建会话');card.setAttribute('role','dialog');
+ const pos=anchor.getBoundingClientRect();
+ const left=Math.max(6,Math.min(pos.left-4,window.innerWidth-Math.min(324,window.innerWidth-12)-6));
+ card.style.left=left+'px';
+ const up=pos.top>window.innerHeight/2;
+ if(up)card.style.bottom=window.innerHeight-pos.top+4+'px';else card.style.top=pos.bottom+4+'px';
+ card.style.maxHeight=Math.max(120,(up?pos.top:window.innerHeight-pos.bottom)-12)+'px';
+ function finish(){dismiss();b.query='';render();if(window.innerWidth<=900)openSide('');draft.focus()}
+ function restart(){
+  card.replaceChildren();el('b',card,'重新开始主会话？');el('p',card,'将清空主会话的消息、草稿和待发送附件。其他会话、文件和长期记忆都会保留。');
+  const row=el('div',card,'','row');row.style.justifyContent='flex-end';
+  const cancel=btn(row,'取消',dismiss);btn(row,'清空并重新开始',()=>{
+   const home=chat('主会话');home.permission=b.permission;b.tabs[0]=home;b.current=b.home=home;finish()
+  },'reset');cancel.focus()
+ }
+ function branch(index){
+  const label=models[index][0]+' 聊天';let title=label,k=2;
+  while(b.tabs.some(t=>t.name===title))title=label+' '+k++;
+  topic(title);b.current.model=index;finish()
+ }
+ const input=field(card,'','搜索会话、智能体或模型');const results=el('div',card);let firstMatch=null;
+ function option(text,hint,fn,mark){
+  const a=btn(results,'',fn,'row choice');el('span',a,mark,'badge');el('span',a,text,'grow');el('small',a,hint);return a
+ }
+ function draw(){
+  firstMatch=null;results.replaceChildren();const word=input.value.trim().toLowerCase();
+  if(!word||'主会话 重新开始 清空'.includes(word))option('主会话','重新开始',restart,b.icon);
+  const seen=new Set();
+  const choices=[b.model,...models.map((_,i)=>i)].filter(i=>{
+   const [r,m]=models[i];if(seen.has(r)||!(r+' '+m).toLowerCase().includes(word))return false;
+   seen.add(r);return true
+  });
+  if(choices.length)el('small',results,'与 '+b.name+' 的独立会话','caption');
+  for(const i of choices){const [r,m]=models[i];const a=option('新建 '+r+' 聊天',i===b.model?'默认':'',()=>branch(i),r[0]);a.title=r+' · '+m;if(!firstMatch)firstMatch=a}
+  if(word){
+   const found=b.tabs.filter(t=>t.name.toLowerCase().includes(word));
+   if(found.length)el('small',results,'已有会话','caption');
+   for(const t of found){const a=option(t.name,t.hidden?'恢复':'打开',()=>{t.hidden=false;b.current=t;finish()},'↗');if(!firstMatch||t.name.toLowerCase()===word)firstMatch=a}
+   option('新建「'+input.value.trim()+'」','',()=>{topic(input.value.trim());finish()},'＋')
+  }
+ }
+ input.oninput=draw;input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&input.value.trim()){if(firstMatch){firstMatch.click();return}topic(input.value.trim());finish()}};
+ draw();input.focus({preventScroll:true})
+}
+function topic(name){b.current=chat(name);b.current.permission=b.permission;b.current.model=b.model;b.tabs.push(b.current)}
+function render(){
+dismiss();list();const c=b.current;id('face').textContent=b.icon;id('title').textContent=b.name;id('status').textContent=(b.enabled?'在线':'已暂停')+' · '+models[c.model??b.model][0];id('folder').textContent=b.path;draft.value=c.draft;draft.disabled=!b.enabled;id('attachment').textContent=c.file;id('model').selectedIndex=c.model??b.model;
+const nav=q('nav');nav.style.position='relative';nav.replaceChildren();b.tabs.filter(t=>!t.hidden).forEach(t=>{const a=btn(nav,t.name,()=>{b.current=t;render()},t===c?'on':'');if(t!==b.home)a.oncontextmenu=e=>{e.preventDefault();popup(t.name);btn(panel,'重命名',()=>ask('重命名会话',t.name,v=>t.name=v));btn(panel,'归档',()=>{t.hidden=true;if(t===c)b.current=b.home;done()})}});
+const plus=btn(nav,'＋',()=>newChat(plus));plus.id='newSession';plus.title='新建会话';plus.setAttribute('aria-label','新建会话');plus.setAttribute('aria-haspopup','dialog');
+const all=btn(nav,'⌄',()=>openSide('chats'),'allSessions');all.style.marginLeft='auto';all.title='所有会话';
+const selected=nav.querySelector?.('.on');if(selected&&selected.offsetLeft+selected.offsetWidth>nav.scrollLeft+nav.clientWidth-70)nav.scrollLeft=selected.offsetLeft-10;else if(selected&&selected.offsetLeft<nav.scrollLeft)nav.scrollLeft=selected.offsetLeft;
+const box=id('messages');box.replaceChildren();el('small',box,c.msg.length?'今天':'开始新对话 · '+c.name).style.textAlign='center';
+c.msg.forEach(m=>{if(m.me){el('div',box,m.text,'mine');return}
+const r=el('div',box,'','row');r.style.alignItems='flex-start';el('div',r,b.icon,'avatar');const body=el('div',r,'','grow');el('b',body,b.name);
+if(m.plan){const d=el('details',body,'','muted');el('summary',d,'已处理 3 份资料 · 12 秒');el('div',d,'学习笔记、收藏文章、实践清单')}
+el('div',body,m.text,'reply');
+if(m.plan){const card=btn(body,'',()=>{openSide('files');previewFile(doc)},'row file');el('i',card,'MD');const s=el('span',card,doc,'grow');el('small',s,'4 个阶段 · 点击阅读');el('span',card,'↗');const actions=el('div',body,'','row');btn(actions,'展开第一周',()=>info('第一周','① 创建 Bot\n② 保存消息\n③ 重启后恢复会话'),'on');btn(actions,'＋ 创建学习专题',()=>{topic('Agent 学习');render()},'on')}
+btn(body,m.star?'★ 已收藏':'☆ 收藏',()=>{m.star=!m.star;render()},'muted');});
+q('section').scrollTop=q('section').scrollHeight;syncSide()}
+const content=id('content'),side=id('side');
+let active='',owner=null,group=0;
+const tools=[
+ ['profile','信息','Bot 信息','M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 11v5M12 8v.3'],
+ ['links','连接器','连接器','M10 13a4 4 0 0 0 6 0l4-4a4.25 4.25 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-4 4a4.25 4.25 0 0 0 6 6l2-2'],
+ ['chats','聊天','所有会话','M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-6 4V5a1 1 0 0 1 1-1M8 9h8M8 13h5'],
+ ['files','文件','Bot 文件','M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18']
+];
+const icons={...Object.fromEntries(tools.map(t=>[t[0],t[3]])),panel:'M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM15 4v16',search:'M18 10.5A7.5 7.5 0 1 1 3 10.5a7.5 7.5 0 0 1 15 0ZM16 16l5 5',gear:'M9 4l1-2h4l1 2 2 1 2-.2 2 3.6-1.5 2v3.2l1.5 2-2 3.6-2-.2-2 1-1 2h-4l-1-2-2-1-2 .2-2-3.6 1.5-2v-3.2L3 8.4l2-3.6 2 .2ZM15.4 12a3.4 3.4 0 1 1-6.8 0 3.4 3.4 0 1 1 6.8 0',home:'M3 10l9-7 9 7v10h-6v-7H9v7H3Z',file:'M5 3h9l5 5v13H5ZM14 3v6h5M9 13h6M9 17h5',collapse:'M5 5h14v14H5ZM9 12h6',refresh:'M20 10a8 8 0 1 0-1 7M20 4v6h-6'};
+function icon(k){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'}
+function sym(p,k,title,fn){const a=btn(p,'',fn,'symbol');a.innerHTML=icon(k);a.title=title;a.setAttribute('aria-label',title);return a}
+for(const [key,label,title] of tools){
+ const n=btn(id('rail'),'',()=>openSide(key));n.id=key;n.title=title;n.setAttribute('role','tab');n.setAttribute('aria-controls','content');n.innerHTML=icon(key)+label
+}
+id('search').innerHTML=icon('search');id('fold').innerHTML=id('toggle').innerHTML=icon('panel');
+id('toggle').onclick=()=>openSide(active?'':'profile');
+id('fold').onclick=()=>openSide('');
+let treeMenu=null;
+function closeTreeMenu(){if(treeMenu){treeMenu.remove();treeMenu=null}}
+document.addEventListener('pointerdown',e=>{if(treeMenu&&!treeMenu.contains(e.target))closeTreeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.open){if(launcher){const target=trigger;dismiss();target.focus()}else if(treeMenu)closeTreeMenu();else openSide('')}});
+content.addEventListener('scroll',closeTreeMenu);
+function openSide(key){
+ dismiss();
+ active=key;side.hidden=!key;group=0;q('aside').classList.remove('show');
+ id('toggle').setAttribute('aria-expanded',String(!!key));id('toggle').title=key?'收起侧边栏':'展开侧边栏';id('toggle').className=key?'on':'';
+ const tab=key==='settings'?'profile':key;
+ for(const [k] of tools){id(k).className=k===tab?'on':'';id(k).setAttribute('aria-selected',String(k===tab))}
+ if(key)content.setAttribute('aria-labelledby',tab);
+ paint();content.scrollTop=0
+}
+function syncSide(){if(owner!==b||(active==="settings"&&group===0)||['profile','chats','files'].includes(active))paint()}
+function jump(t,v,fn){const a=btn(content,'',fn,'row line jump');el('span',a,t,'grow');el('small',a,v+'　›')}
+function back(t,fn){btn(content,'‹　'+t,fn,'crumb')}
+function line(t,v){const r=el('div',content,'','row line');el('small',r,t);el('span',r,v)}
+function heading(t){el('h4',content,t)}
+function switcher(obj,k,t,fn){
+ const l=el('label',content,'','row line');el('span',l,t,'grow');const n=el('input',l);n.type='checkbox';n.checked=!!obj[k];n.onchange=()=>{obj[k]=n.checked;if(fn)fn()};return n
+}
+function paint(){
+ closeTreeMenu();content.oncontextmenu=null;owner=b;content.replaceChildren();content.className=active==='settings'?'config':'';
+ if(!active)return;
+ if(active==='profile'){
+ const r=el('div',content,'','row profile');el('div',r,b.icon,'avatar');const x=el('div',r,'','grow');el('b',x,b.name);el('small',x,b.role||'尚未填写描述');
+ sym(r,'gear','Bot 设置',()=>openSide('settings')).id='gear';
+ heading('运行信息');line('状态',b.enabled?'● 在线':'已暂停');line('智能体',models[b.model][0]);line('电脑','本机 · Mac');line('工作目录',b.path);
+ heading('我的内容');jump('全部会话',b.tabs.length+' 个',()=>openSide('chats'));jump('连接器',Object.values(b.links).filter(Boolean).length+' 个已连接',()=>openSide('links'));jump('工作区文件',b.files.length+' 个附件',()=>openSide('files'))
+ }
+ if(active==='links')connectors(false);
+ if(active==='files')tree();
+ if(active==='chats'){
+ const n=field(content,b.query||'','搜索会话名称或消息');
+ const rows=el('div',content);
+ function draw(){rows.replaceChildren();b.query=n.value;const word=n.value.trim().toLowerCase();
+ for(const archived of [false,true]){
+ const found=b.tabs.filter(t=>!!t.hidden===archived&&[t.name,...t.msg.map(m=>m.text)].some(s=>s.toLowerCase().includes(word)));
+ if(!found.length)continue;
+ el('h4',rows,(archived?'已归档':'会话')+' · '+found.length);
+ for(const t of found){const a=btn(rows,'',()=>{t.hidden=false;b.current=t;render();if(window.innerWidth<=900)openSide('')},'tile '+(b.current===t?'on':''));
+ a.className+=' session';a.innerHTML=icon(t===b.home?'home':'chats');const part=el('div',a,'','grow');el('b',part,t.name);el('time',a,t.time);el('small',part,archived?'点击恢复会话':t.draft?'草稿 · '+t.draft:t.msg.at(-1)?.text||'暂无消息')}
+ }if(!rows.childElementCount)el('p',rows,'没有匹配的会话。')}
+ n.oninput=draw;draw();const plus=btn(content,'＋ 新建会话',()=>newChat(plus),'on tile');
+ }
+ if(active==='settings')settings(group);
+ }
+const apps=[['GitHub','GH','#242b39','仓库与议题'],['Notion','N','#111','页面与笔记'],['Google Drive','G','#2880ef','云端文件'],['Slack','S','#7f3891','频道消息'],['Linear','L','#5f64ce','任务与进度']];
+function connectors(all){
+ content.replaceChildren();
+ if(active==='settings'&&!all)back(b.name+' / 设置 / 连接器',()=>go(0));const used=apps.filter(a=>b.links[a[0]]);
+ function logo(p,app){const n=el('span',p,app[1],'logo');n.title=app[0];n.style.color=app[2]}
+ if(!used.length&&!all){
+ const box=el('div',content,'','apps');const r=el('div',box,'','row');r.style.justifyContent='center';apps.forEach(a=>logo(r,a));
+ el('p',box,'为「'+b.name+'」连接常用应用，在对话中使用笔记、文档和任务。');
+ btn(box,'＋ 添加连接器',()=>connectors(true),'primary');el('small',box,'演示模式 · 不访问真实账号');return
+ }
+ if(all)back('选择连接器',paint);else heading('已连接');
+ for(const app of all?apps:used){const name=app[0],r=el('div',content,'','row line');logo(r,app);const x=el('div',r,'','grow');el('b',x,name);el('small',x,app[3]);btn(r,b.links[name]?'断开':'连接',()=>{b.links[name]=!b.links[name];paint()},'on')}
+ if(!all)btn(content,'＋ 添加连接器',()=>connectors(true),'on tile');
+ el('small',content,'演示模式 · 不访问真实账号')
+}
+function tree(){
+ content.className='browse';
+ const head=el('div',content,'','row');el('b',head,b.path,'grow');
+ const query=field(content,b.fileQuery||'','搜索文件');query.hidden=!query.value;
+ const root=el('div',content);root.style.marginTop='8px';
+ const folders=b.expanded||(b.expanded=new Set(['附件']));
+ sym(head,'search','搜索文件',()=>{query.hidden=!query.hidden;if(!query.hidden)query.focus();else{b.fileQuery=query.value='';draw()}});
+ sym(head,'collapse','收起目录',()=>{editing=null;folders.clear();query.value=b.fileQuery='';draw()});
+ sym(head,'refresh','刷新目录',()=>{query.value=b.fileQuery='';draw()});
+ const mem=b.memory.join('\n')||'暂无记忆';
+ const files=[['AGENTS.md','使用本 Bot 的独立工作目录。'],['bot.json',JSON.stringify({name:b.name,runtime:models[b.model][0],model:models[b.model][1],permission:modes[b.permission],enabled:b.enabled},null,2)],['MEMORY.md',mem],['SOUL.md',b.role||'尚未填写职责']];
+ const dirs=[['memory',b.memory.map((m,i)=>['笔记 '+(i+1)+'.md',m])],['skills',Object.keys(b.skills).map(k=>[k+'.md',k+' · '+(b.skills[k]?'已启用':'已停用')])],['附件',b.files.map((f,i)=>[f,b.path==='bot-001'&&i===0?plan:'原型仅保留附件名称。'])]];
+ const added=b.added||(b.added=new Map()),collapsed=new Set();
+ const more=btn(head,'•••',e=>{const r=more.getBoundingClientRect();menuAt('',r.right-150,r.bottom+4)},'symbol');
+ more.title='新建文件或文件夹';more.setAttribute('aria-label',more.title);
+ let editing=null;
+ function menuAt(dir,x,y){
+  closeTreeMenu();
+  const menu=el('div',content,'','treeMenu');treeMenu=menu;menu.setAttribute('role','menu');
+  for(const folder of [false,true]){
+   const a=btn(menu,'',()=>{closeTreeMenu();start(dir,folder)},'row');a.setAttribute('role','menuitem');
+   a.innerHTML=icon(folder?'files':'file');el('span',a,folder?'新建文件夹':'新建文件')
+  }
+  const rect=menu.getBoundingClientRect();
+  menu.style.left=Math.max(5,Math.min(x,window.innerWidth-rect.width-6))+'px';
+  menu.style.top=Math.max(5,Math.min(y,window.innerHeight-rect.height-6))+'px';
+  menu.children[0].focus({preventScroll:true})
+ }
+ function context(dir){return e=>{e.preventDefault();e.stopPropagation();menuAt(dir,e.clientX,e.clientY)}}
+ content.oncontextmenu=e=>{if(e.target.tagName!=='INPUT')context('')(e)};
+ function start(dir,folder){
+  query.value='';collapsed.clear();editing={dir,folder};
+  if(dir){const parts=dir.split('/');for(let i=1;i<=parts.length;i++)folders.add(parts.slice(0,i).join('/'))}
+  draw()
+ }
+ function entries(path){
+  const built=path?((dirs.find(d=>d[0]===path)||[null,[]])[1].map(([name,value])=>({name,value}))):
+    [...dirs.map(([name])=>({name,folder:true})),...files.map(([name,value])=>({name,value}))];
+  return built.concat(added.get(path)||[]).sort((a,b)=>Number(!!b.folder)-Number(!!a.folder))
+ }
+ const norm=v=>v.normalize('NFC').toLowerCase();
+ const join=(dir,name)=>dir?dir+'/'+name:name;
+ function editor(path,depth){
+  const folder=editing.folder,wrap=el('div',root,'','treeEdit');wrap.style.marginLeft=Math.min(depth*16,90)+'px';
+  const r=el('div',wrap,'','row');r.innerHTML=icon(folder?'files':'file');
+  const n=field(r,'',folder?'文件夹名称':'文件名，例如 笔记.md');
+  const cancel=()=>{editing=null;draw()};
+  function save(){
+   const name=n.value.trim();
+   if(!name||name==='.'||name==='..'||/[\\/\x00-\x1f]/.test(name)||name.length>255){err.textContent='请填写有效名称，不能包含路径分隔符。';n.focus();return}
+   if(entries(path).some(item=>norm(item.name)===norm(name))){err.textContent='该目录已有同名文件或文件夹，请换个名称。';n.select();return}
+   const item={name,folder,value:''};
+   if(!added.has(path))added.set(path,[]);
+   added.get(path).push(item);editing=null;
+   if(folder)folders.add(join(path,name));
+   draw(item)
+  }
+  btn(r,'创建',save,'primary');btn(r,'取消',cancel,'mini');
+  const err=el('small',wrap,'','danger');err.setAttribute('role','alert');
+  n.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();e.stopPropagation();if(e.key==='Escape')cancel();else save()}};
+  n.focus()
+ }
+ function draw(fresh){
+  closeTreeMenu();root.replaceChildren();const term=norm(query.value.trim());b.fileQuery=query.value;
+  function visible(dir,item){
+   return !term||norm(join(dir,item.name)).includes(term)||(item.folder&&entries(join(dir,item.name)).some(c=>visible(join(dir,item.name),c)))
+  }
+  function walk(dir,depth){
+   const current=editing&&editing.dir===dir;
+   if(current)editor(dir,depth);
+   const children=entries(dir).filter(item=>visible(dir,item));
+   if(dir&&!children.length&&!current){const empty=el('small',root,'空文件夹');empty.style.marginLeft=Math.min(depth*16+32,125)+'px';empty.oncontextmenu=context(dir)}
+   for(const item of children){
+    const {name,folder,value}=item,path=join(dir,name),expanded=term?!collapsed.has(path):folders.has(path);
+    const a=btn(root,'',()=>{
+     if(!folder){previewFile(name,value||'空文件',value?name:path);return}
+     const set=term?collapsed:folders;set.has(path)?set.delete(path):set.add(path);editing=null;draw()
+    },'row tree'+(item===fresh?' on':''));
+    a.style.paddingLeft=Math.min(4+depth*18,110)+'px';a.title=path;
+    a.innerHTML='<span class="indent">'+(folder?(expanded?'⌄':'›'):'')+'</span>'+icon(folder?'files':'file');el('span',a,name);
+    a.oncontextmenu=context(folder?path:dir);
+    if(item===fresh)a.focus();
+    if(folder){a.setAttribute('aria-expanded',String(expanded));if(expanded)walk(path,depth+1)}
+   }
+  }
+  walk('',0);if(!root.childElementCount)el('p',root,'没有匹配的文件。')
+ }
+ query.oninput=()=>{editing=null;collapsed.clear();draw()};draw();
+ btn(content,'＋ 添加附件',()=>id('upload').click(),'on tile');el('small',content,'右键新建文件或文件夹 · 刷新页面后重置')
+}
+function previewFile(f,v=plan,path=f){closeTreeMenu();content.oncontextmenu=null;content.replaceChildren();back('工作目录',paint);heading(f);el('pre',content,v);btn(content,'附加到当前会话',()=>{b.current.file=path;id('attachment').textContent=path;if(window.innerWidth<=900)openSide('')},'primary')}
+const models=[['Agent Runtime','自动选择'],['Agent Runtime','GPT'],['Agent Runtime','Claude'],['Agent Runtime','DeepSeek'],['Agent Runtime','本地模型'],['DeepSeek Harness','DeepSeek-V4.1-Flash'],['DeepSeek Harness','DeepSeek-V4-Pro'],['DeepSeek Harness','MiniMax-M3.1-Flash'],['Claude Code','Claude Sonnet'],['Codex','GPT']];
+id('model').replaceChildren();models.forEach(([r,m],i)=>el('option',id('model'),i<5?m:r+' · '+m));
+const modes=['请求批准','完全访问'];
+const stamp=()=>new Date().toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+const count=x=>Object.values(x).filter(Boolean).length;
+function go(j){group=j;paint();content.scrollTop=0}
+function note(t,p=content){return el('small',p,t,'note')}
+function box(){return el('div',content,'','box')}
+function pick(p,t,d,selected,fn){
+ const a=btn(p,'',fn,'pick'+(selected?' on':''));
+ const x=el('div',a,'','grow');el('b',x,t);if(d)el('small',x,d);
+ el('span',a,selected?'✓':'');a.setAttribute('aria-pressed',String(selected));return a
+}
+function modelPage(){
+ const r=box();el('b',r,'智能体和模型');note('用于主会话和新建会话。已指定智能体的独立会话保留自己的选择。',r);
+ const list=el('div',r);
+ const button=btn(list,models[b.model].join(' · ')+'　⌄',()=>{area.hidden=!area.hidden;if(!area.hidden)n.focus()},'on configButton');
+ const area=el('div',list);const n=field(area,'','搜索智能体、模型…');const results=el('div',area,'','modelList');
+ function draw(){
+ results.replaceChildren();const term=n.value.toLowerCase().trim();
+ models.forEach(([runtime,model],i)=>{
+ if(!(runtime+' '+model).toLowerCase().includes(term))return;
+ pick(results,model,runtime,b.model===i,()=>{b.model=i;render();button.textContent=models[i].join(' · ')+'　⌄';n.value='';draw();area.hidden=true})
+ });if(!results.childElementCount)note('没有匹配的选项',results)
+ }
+ n.oninput=draw;draw();
+ const levels=['默认','低','中','高'];const row=el('div',content,'','row line');el('span',row,'推理强度','grow');const slide=el('input',row);slide.type='range';slide.min=0;slide.max=3;slide.value=b.level;slide.style.width='45%';slide.setAttribute('aria-label','推理强度');const level=el('span',row,levels[b.level]);slide.oninput=()=>{b.level=Number(slide.value);level.textContent=levels[b.level]};
+ note('仅演示配置，不会调用外部模型。')
+}
+function memoryPage(history=false){
+ const tabs=el('div',content,'','group');
+ btn(tabs,'它知道的事 · '+b.memory.length,()=>go(3),history?'':'on');
+ btn(tabs,'历史记录',()=>go(9),history?'on':'');
+ if(history){
+ if(!b.log.length)note('暂无变更。新增、编辑、删除和整理都会记录在这里。');
+ for(const event of b.log){const card=box();el('b',card,event.action);el('small',card,event.time);el('div',card,event.text)}
+ return
+ }
+ const add=el('div',content,'','row'),n=field(add,'','记住新的内容…');
+ const save=()=>{const v=n.value.trim();if(!v)return;if(b.memory.length>=200){n.value='';n.placeholder='已达到 200 行';return}
+ b.memory.unshift(v);b.dates.unshift(stamp());record('新增',v);go(3)};
+ btn(add,'添加',save,'primary');n.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)save()};
+ const bar=el('div',content,'','row');bar.style.marginTop='10px';btn(bar,'MEMORY.md ↗',()=>{openSide('files');previewFile('MEMORY.md',b.memory.join('\n')||'暂无记忆')},'mini');el('small',bar,b.memory.length+' / 200 行','grow');const p=el('progress',bar);p.max=200;p.value=b.memory.length;
+ if(!b.memory.length){note('还没有记忆。可以先写一条你的偏好。');return}
+ const entries=box();
+ b.memory.forEach((text,i)=>{
+ const card=el('div',entries,'','entry');el('div',card,text);const row=el('div',card,'','row');el('small',row,b.dates[i]?b.dates[i]+' · 手动':'示例 · 主会话','grow');
+ btn(row,'编辑',()=>{card.replaceChildren();const f=field(card,text,'记忆内容');const ok=()=>{const v=f.value.trim();if(!v)return;if(v!==text){record('编辑',text+' → '+v);b.memory[i]=v;b.dates[i]=stamp()}go(3)};btn(card,'保存',ok,'mini');btn(card,'取消',()=>go(3),'mini');f.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)ok()};f.focus()},'mini');
+ btn(row,'删除',()=>{row.replaceChildren();el('small',row,'历史记录会保留原文','grow');btn(row,'取消',()=>go(3),'mini');btn(row,'确认删除',()=>{record('删除',text);b.memory.splice(i,1);b.dates.splice(i,1);go(3)},'mini danger')},'mini danger')
+ })
+}
+function record(action,text){b.log.unshift({time:stamp(),action,text})}
+function maintenance(){
+ switcher(b,'remember','记忆维护',paint);
+ note('计划在有新对话时整理记忆。电脑休眠时，计划顺延至唤醒后。');
+ const row=el('div',content,'','row line');el('span',row,'频率','grow');const f=el('select',row);['每天 03:00','每天 08:00','每周一 03:00'].forEach(t=>el('option',f,t));f.value=b.frequency;f.disabled=!b.remember;f.onchange=()=>b.frequency=f.value;
+ const area=box();el('b',area,'上次整理');note(b.last||'尚未整理',area);
+ btn(area,'立即整理',()=>{
+ const seen=new Set(),kept=[],dates=[];
+ b.memory.forEach((t,i)=>{if(!seen.has(t)){kept.push(t);dates.push(b.dates[i]);seen.add(t)}});
+ b.last=stamp()+' · 合并了 '+(b.memory.length-kept.length)+' 条重复记忆';b.memory=kept;b.dates=dates;record('整理',b.last);paint()
+ },'on');btn(area,'查看历史记录',()=>go(9),'mini');
+ note('原型仅保存计划选项。立即整理会合并内容完全相同的记忆，不会启动后台任务。')
+}
+function manageSkills(skills){
+ const dict=skills?b.skills:b.utilities;
+ if(!skills){
+ heading('本机 MCP 服务器');switcher(b,'mcpEnabled','允许使用 MCP 服务器',paint);
+ for(const name of b.mcp){const row=el('div',content,'','row line');el('span',row,name,'grow');btn(row,'移除',()=>{b.mcp=b.mcp.filter(x=>x!==name);paint()},'mini danger')}
+ const r=el('div',content,'','row line'),f=field(r,'','服务器名称');btn(r,'添加',()=>{const v=f.value.trim();if(v&&!b.mcp.includes(v)){b.mcp.push(v);paint()}},'on');
+ heading('应用工具');switcher(dict,'Composio 应用','Composio 应用');note('演示授权状态，无需输入密钥。')
+ }
+ heading(skills?b.name+' 的技能':'其他工具');
+ const keys=Object.keys(dict).filter(k=>skills||k!=='Composio 应用');
+ if(!keys.length)note(skills?'还没有自己的技能。':'暂无其他工具。');
+ for(const k of keys)switcher(dict,k,k);
+ const label=skills?'技能':'工具',p=box(),f=field(p,'',label+'名称');
+ const add=()=>{const v=f.value.trim();if(!v||Object.hasOwn(dict,v)){f.value='';f.placeholder='请输入新的名称';return}Object.defineProperty(dict,v,{value:true,writable:true,enumerable:true});paint()};
+ btn(p,'＋ 添加'+label,add,'on configButton');f.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)add()};
+ note('仅配置此 Bot 的示例列表，不安装或运行外部程序。')
+}
+function settings(i){
+ const titles=['','基本信息','智能体和模型','记忆','记忆维护','权限','连接器','工具','技能','记忆'];
+ if(i===6){connectors(false);return}
+ back(b.name+' / 设置'+(i?' / '+titles[i]:''),()=>i?go(0):openSide('profile'));
+ if(i===0){
+ const r=btn(content,'',()=>go(1),'row profile');r.style.width='100%';el('span',r,b.icon,'avatar');el('b',r,b.name,'grow').style.textAlign='left';el('small',r,'编辑　›');
+ heading('运行设置');jump('智能体',models[b.model].join(' · '),()=>go(2));jump('权限',modes[b.permission],()=>go(5));line('电脑','本机 · Mac');switcher(b,'enabled','启用 Bot',render);switcher(b,'compress','自动压缩上下文');
+ heading('身份与记忆');jump('身份与职责','SOUL.md',()=>go(1));jump('记忆',b.memory.length+' 条',()=>go(3));jump('记忆维护',b.remember?b.frequency:'已关闭',()=>go(4));
+ heading('访问权限');jump('连接器',count(b.links)+' 个',()=>go(6));jump('工具',count(b.utilities)+(b.mcpEnabled?b.mcp.length:0)+' 个',()=>go(7));jump('技能',count(b.skills)+' 个',()=>go(8));
+ heading('通知');switcher(b,'mute','静音通知',()=>{list();paint()});
+ if(b.mute)note('暂停系统通知，仍显示未读标记。');
+ for(const [k,t] of [['approval','需要权限'],['notify','任务完成'],['failed','无法完成']])switcher(b,k,t).disabled=!!b.mute;
+ if(bots.length>1){
+ const actions=el('div',content,'','row');actions.style.marginTop='12px';
+ btn(actions,'删除 Bot',()=>{actions.replaceChildren();el('span',actions,'确认删除此 Bot？','grow');btn(actions,'取消',paint);btn(actions,'确定删除',()=>{bots.splice(bots.indexOf(b),1);choose(bots[0]);openSide('profile')},'danger')},'danger')
+ }
+ }else if(i===1){
+ heading('Bot 名称');const n=field(content,b.name,'名称');heading('描述与职责');const a=el('textarea',content);a.rows=5;a.value=b.role;
+ btn(content,'保存修改',()=>{if(!n.value.trim()){n.focus();return}b.name=n.value.trim();b.role=a.value.trim();render();openSide('profile')},'primary tile')
+ }else if(i===2)modelPage();
+ else if(i===3||i===9)memoryPage(i===9);
+ else if(i===4)maintenance();
+ else if(i===5){
+ const card=box();
+ modes.forEach((name,j)=>pick(card,name,j?'在已授权的范围内直接编辑和运行命令。':'编辑文件或执行未经批准的命令前先询问。',j===b.permission,()=>{b.permission=j;paint()}));
+ note('仅影响新会话的初始权限。当前会话仍为「'+modes[b.current.permission||0]+'」。');
+ note('本原型不会执行命令或更改本机权限。')
+ }else manageSkills(i===8)
+}
+
+function create(){popup('新建 Bot');const row=el('div',panel,'','row');const icon=btn(row,'🐳',()=>{const icons=['🐳','🐰','🐱','🦊','🐻','🐼'];icon.textContent=icons[(icons.indexOf(icon.textContent)+1)%icons.length]},'avatar');icon.title='切换头像';const name=field(row,'','Bot 名称');const role=el('textarea',el('label',panel));role.placeholder='它是谁，负责做什么（选填）';role.rows=4;el('div',panel,'电脑　 本机 · Mac　　 智能体　 Agent Runtime');el('small',panel,'自动创建独立工作空间');const r=el('div',panel,'','row actions');btn(r,'取消',()=>dlg.close());function save(){if(!name.value.trim()){name.focus();return}const x=bot(name.value.trim(),icon.textContent,role.value);bots.push(x);id('filter').value='';dlg.close();choose(x)}btn(r,'创建',save,'primary');panel.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter'&&panel.contains(name))save()};name.focus()}
+function send(){const c=b.current;if(!b.enabled||(!c.file&&!draft.value.trim()))return;c.time=new Date().toTimeString().slice(0,5);c.msg.push({me:true,text:[c.file,draft.value.trim()].filter(Boolean).join('\n')},{text:'已收到，消息保留在「'+c.name+'」。此预览未连接模型。'});c.draft=c.file='';render();draft.focus()}
+draft.oninput=()=>b.current.draft=draft.value;draft.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}};
+id('send').onclick=send;id('create').onclick=id('plus').onclick=create;id('filter').oninput=list;id('model').onchange=e=>{if(b.current===b.home)b.model=e.target.selectedIndex;else b.current.model=e.target.selectedIndex;render();if(active==='settings'&&group===2)paint()};id('usage').onclick=()=>info('上下文用量','示例用量 41K / 128K');id('mobile').onclick=()=>q('aside').classList.add('show');q('article').addEventListener('click',e=>{if(e.target!==id('mobile'))q('aside').classList.remove('show')});
+id('attach').onclick=()=>id('upload').click();id('upload').onchange=e=>{const f=e.target.files[0];if(f){b.current.file=f.name;b.files.push(f.name);e.target.value='';render()}};id('attachment').onclick=()=>{b.current.file='';render()};
+id('search').onclick=()=>{popup('搜索会话消息');const n=field(panel,'','输入关键词');const results=el('div',panel);n.oninput=()=>{results.replaceChildren();for(const t of b.tabs)for(const m of t.msg)if(n.value&&m.text.includes(n.value))btn(results,t.name+' · '+m.text,()=>{t.hidden=false;b.current=t;done()},'item')};n.focus()};
+document.addEventListener('keydown',e=>{if(!dlg.open&&(e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();q('aside').classList.add('show');id('filter').focus()}});
+render();
+})();
+</script></html>

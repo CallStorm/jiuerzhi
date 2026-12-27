@@ -6,7 +6,9 @@
 
 An open-source, local-first personal AI agent that understands you better over time, remembers what matters, and grows with you.
 
-> **项目阶段** · 方案设计中。下文描述的是计划实现的能力，首个目标是用八周做出可日常试用的桌面原型。
+> **项目阶段** · 已提供 [Bot 交互原型](docs/bot/prototype.html)。下载 HTML 后用浏览器打开即可体验，无需安装或配置密钥。回复和工具调用为演示，刷新页面会重置数据。桌面客户端仍在设计中。
+
+[查看界面说明与试用步骤](docs/bot/interface.md)
 
 ## 久而知能帮你做什么
 
@@ -19,7 +21,7 @@ An open-source, local-first personal AI agent that understands you better over t
 
 ## 一条主会话，多个专题
 
-打开 Bot 就能在主会话里接着聊。需要长期跟进一件事时，可以为它新建专题。比如「第一支短片」和「英语练习」可以共用你希望回答简洁的偏好，各自保留聊天记录、附件和进度。
+首次打开 Bot 直接进入主会话。点击顶部「＋」可重新开始主会话，也可选择智能体新建独立会话。需要长期跟进一件事时，可以为它新建专题。比如「第一支短片」和「英语练习」可以共用你希望回答简洁的偏好，各自保留聊天记录、附件和进度。
 
 ## 一次理想的使用体验
 
