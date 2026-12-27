@@ -17,6 +17,10 @@ An open-source, local-first personal AI agent that understands you better over t
 - **接着做未完成的事**。跨会话保留进度和下一步，按约定持续跟进，交付可以检查的结果。
 - **从反馈中学习**。记住哪些建议有用，哪些提醒太频繁。重复奏效的做法，经过你确认后可保存为技能。
 
+## 一条主会话，多个专题
+
+打开 Bot 就能在主会话里接着聊。需要长期跟进一件事时，可以为它新建专题。比如「第一支短片」和「英语练习」可以共用你希望回答简洁的偏好，各自保留聊天记录、附件和进度。
+
 ## 一次理想的使用体验
 
 你告诉久而知，「这个月我想学会剪辑，周末完成第一支三分钟的短片。」
@@ -34,6 +38,7 @@ An open-source, local-first personal AI agent that understands you better over t
 | 文档 | 内容 |
 | --- | --- |
 | [产品设计](docs/product.md) | 通用 Agent 的交互方式、主动行为与首版范围 |
+| [Bot 与会话设计](docs/sessions.md) | 主会话、专题管理、记忆共享与消息归属 |
 | [技术方案](docs/architecture.md) | 本地存储、长期记忆、文本搜索、任务执行与权限 |
 | [八周原型计划](docs/roadmap.md) | 每周交付、验收场景和需要实测的取舍 |
 
