@@ -160,15 +160,118 @@ button:disabled{opacity:.45;cursor:default}
 .skillPreview .fileArea{height:210px}
 @media(max-width:420px){#resourceDialog.viewModal .modalBody{padding:10px 12px}.skillHolder{flex-direction:column}.viewFileList{width:100%;max-height:80px}.skillPreview{max-height:280px}}
 .renameSkill{border:1px solid transparent;padding:4px 7px;font-size:15px;color:#667e9e}.renameSkill:hover{border-color:#dbe7f9;background:#eaf2ff;color:#2866cd}
+/* General settings – the same compact desktop visual language as the other pages. */
+#generalPage h1{margin:0 0 12px}
+.general-section{margin-top:13px}
+.general-section .sectionHead{margin-bottom:6px}
+.preference-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 13px;min-height:39px}
+.preference-row+.preference-row{border-top:1px solid var(--line)}
+.pref-text{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px;line-height:1.45}
+.pref-text b{font-weight:600}
+.pref-text .sub{line-height:1.45}
+.preference-row select{width:176px;max-width:48%;padding:5px 8px;font-size:12px}
+.pref-path{display:block;max-width:100%;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);overflow-wrap:anywhere;white-space:normal}
+.pref-actions{display:flex;align-items:center;gap:6px;flex:none}
+.pref-actions button{font-size:12px;padding:5px 10px}
+.pref-value{color:var(--muted);font-size:12px;flex:none}
+.general-workspace-hint{min-height:0;background:var(--bg);padding:7px 13px}
+#generalFeedback{font-size:12px;color:#2866cd;min-height:0}
+#generalFeedback:empty{display:none}
+#generalDialog{border:1px solid var(--line);border-radius:14px;width:min(480px,94vw);max-height:90vh;padding:0;box-shadow:0 14px 60px #132e5e32;color:var(--ink);background:var(--surface,#fff)}
+#generalDialog::backdrop{background:#24385840}
+#generalDialog .modalBody{padding:14px 18px 18px}
+#generalDialog .path-input{width:100%;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;margin-top:5px}
+#generalDialog .examplePaths{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 0}
+#generalDialog .examplePaths button{font-size:12px;padding:5px 8px}
+#generalDialog .dialog-note{margin-top:9px;line-height:1.6}
+#generalDialog .error{min-height:18px;margin-top:8px}
+#generalDialog .modalActions{margin-top:7px}
+html[data-appearance="dark"]{color-scheme:dark;--ink:#e3e9f4;--muted:#a8b5ca;--line:#344157;--blue:#6299f6;--pale:#253b5b;--bg:#1b2534;--surface:#232f40}
+html[data-appearance="dark"] body,html[data-appearance="dark"] .card,html[data-appearance="dark"] .modalHead,html[data-appearance="dark"] #resourceDialog{background:var(--surface)}
+html[data-appearance="dark"] .shell{border-color:var(--line)}
+html[data-appearance="dark"] select,html[data-appearance="dark"] input,html[data-appearance="dark"] button,html[data-appearance="dark"] a.install,html[data-appearance="dark"] textarea{background:#263449;color:var(--ink);border-color:var(--line)}
+html[data-appearance="dark"] button:hover,html[data-appearance="dark"] a.install:hover{background:#304864;color:#e2edff}
+html[data-appearance="dark"] .nav{background:transparent;color:var(--muted)}
+html[data-appearance="dark"] .nav[aria-current=page]{background:#304a70;color:#a8c8ff}
+html[data-appearance="dark"] button.toggle{background:#526174}
+html[data-appearance="dark"] button.toggle[aria-pressed=true],html[data-appearance="dark"] .primary{background:#3678e9;color:white}
+html[data-appearance="dark"] .default,html[data-appearance="dark"] .details,html[data-appearance="dark"] .detail,html[data-appearance="dark"] .readonly,html[data-appearance="dark"] .notice,html[data-appearance="dark"] .operationList,html[data-appearance="dark"] .dropzone,html[data-appearance="dark"] .fileList,html[data-appearance="dark"] .viewFileList,html[data-appearance="dark"] .skillPreview,html[data-appearance="dark"] .preview,html[data-appearance="dark"] .mdCode,html[data-appearance="dark"] .detailPopover{background:var(--bg);color:var(--ink);border-color:var(--line)}
+html[data-appearance="dark"] .count,html[data-appearance="dark"] .pref-value{background:transparent;color:var(--muted)}
+html[data-appearance="dark"] .sub,html[data-appearance="dark"] .hint,html[data-appearance="dark"] .operation p,html[data-appearance="dark"] .detailTitle,html[data-appearance="dark"] .description .sub,html[data-appearance="dark"] .grantBox{color:var(--muted)}
+html[data-appearance="dark"] #generalFeedback,html[data-appearance="dark"] #feedback{color:#a8c8ff}
+@media(max-width:600px){.preference-row{gap:7px;padding:8px 10px}.preference-row select{max-width:46%;width:auto}.pref-actions{gap:4px}.pref-actions button{padding:5px 6px}.path-row{flex-wrap:wrap}.path-row .pref-text{flex-basis:100%}.path-row .pref-actions{margin-left:auto}.pref-text .sub{font-size:11.5px}.pref-value{font-size:11px}}
+@media(max-width:400px){.preference-row select{max-width:100%}.preference-row:has(select){flex-wrap:wrap}.preference-row:has(select) .pref-text{flex-basis:100%}.preference-row:has(select) select{margin-left:auto}.settings-nav .nav{line-height:1.4}}
 </style>
 </head>
 <body>
 <div class="shell">
-<aside><div class="brand"><span>知</span>久而知</div><div class="hint">系统设置</div><div class="settings-nav"><button class="nav" data-page="agents" aria-current="page">◈　智能体</button><button class="nav" data-page="mcp">⌘　MCP</button><button class="nav" data-page="skills">✦　技能</button></div><div class="bottom sub">本机环境<br>个人工作空间</div></aside>
+<aside><div class="brand"><span>知</span>久而知</div><div class="hint">系统设置</div><div class="settings-nav"><button class="nav" data-page="general" aria-current="page">⚙　通用</button><button class="nav" data-page="agents">◈　智能体</button><button class="nav" data-page="mcp">⌘　MCP</button><button class="nav" data-page="skills">✦　技能</button></div><div class="bottom sub">本机环境<br>个人工作空间</div></aside>
 <main>
-<header><b>系统设置 <span class="hint">　/　</span> <span id="currentPage">智能体</span></b><span class="local"><i class="dot"></i>本机 · 示例环境</span></header>
-<div class="content"><div class="wrap"><div id="agentsPage">
-<h1>智能体</h1><p class="hint">管理 Bot 可使用的智能体。所有智能体统一通过聊天界面使用。</p>
+<header><b>系统设置 <span class="hint">　/　</span> <span id="currentPage">通用</span></b><span class="local"><i class="dot"></i>本机 · 示例环境</span></header>
+<div class="content"><div class="wrap"><div id="generalPage">
+  <h1>通用</h1>
+  <section class="section general-section">
+    <div class="sectionHead"><h3>偏好设置</h3></div>
+    <div class="card preference-card">
+      <div class="preference-row">
+        <label class="pref-text" for="generalLanguage"><b>语言</b><span class="sub">应用界面显示语言，不限制 Bot 使用的语言。</span></label>
+        <select id="generalLanguage"><option value="system">跟随系统（简体中文）</option><option value="zh-CN">简体中文</option><option value="en-US">English</option></select>
+      </div>
+      <div class="preference-row">
+        <label class="pref-text" for="generalTheme"><b>外观</b></label>
+        <select id="generalTheme"><option value="system">跟随系统</option><option value="light" selected>浅色</option><option value="dark">深色</option></select>
+      </div>
+      <div class="preference-row">
+        <div class="pref-text"><b>开机自启</b><span class="sub">登录电脑后自动启动久而知。</span></div>
+        <button type="button" class="toggle" id="generalAutoStart" aria-label="开机自启" aria-pressed="false"></button>
+      </div>
+      <div class="preference-row">
+        <label class="pref-text" for="generalClose"><b>关闭窗口时</b><span class="sub" id="generalCloseHint">关闭窗口不会中断正在运行的 Bot 任务。</span></label>
+        <select id="generalClose"><option value="background">保留后台运行</option><option value="quit">退出应用</option></select>
+      </div>
+      <div class="preference-row">
+        <div class="pref-text"><b>恢复上次会话</b><span class="sub">再次打开应用时回到上次查看的 Bot 和会话。</span></div>
+        <button type="button" class="toggle" id="generalRestore" aria-label="恢复上次会话" aria-pressed="true"></button>
+      </div>
+    </div>
+  </section>
+  <section class="section general-section">
+    <div class="sectionHead"><h3>文件与产物</h3></div>
+    <div class="card preference-card">
+      <div class="preference-row path-row">
+        <div class="pref-text"><b>文件下载位置</b><code class="pref-path" id="generalDownloadPath">~/Downloads</code></div>
+        <div class="pref-actions"><button type="button" id="generalOpenDownload">打开</button><button type="button" id="generalChangeDownload">更改…</button></div>
+      </div>
+      <div class="preference-row">
+        <div class="pref-text"><b>下载前询问保存位置</b><span class="sub">开启后，每次下载或另存产物时选择位置。</span></div>
+        <button type="button" class="toggle" id="generalAskDownload" aria-label="下载前询问保存位置" aria-pressed="false"></button>
+      </div>
+      <div class="preference-row">
+        <label class="pref-text" for="generalBrowser"><b>默认浏览器</b><span class="sub">用于打开外部链接，不改变系统默认浏览器。</span></label>
+        <select id="generalBrowser"><option value="system">系统默认</option><option value="safari">Safari</option><option value="chrome">Google Chrome</option><option value="edge">Microsoft Edge</option></select>
+      </div>
+      <div class="preference-row">
+        <div class="pref-text"><b>Bot 生成的产物</b><span class="sub">默认保存在各 Bot 的工作区，下载时另存为副本。</span></div>
+        <span class="pref-value">Bot 工作区</span>
+      </div>
+    </div>
+  </section>
+  <section class="section general-section">
+    <div class="sectionHead"><h3>工作区</h3></div>
+    <div class="card preference-card">
+      <div class="preference-row path-row">
+        <div class="pref-text"><b>工作区文件夹</b><code class="pref-path" id="generalWorkspacePath">~/Documents/JiuErZhi</code><span class="sub">新建 Bot 的独立目录存放在这里。</span></div>
+        <div class="pref-actions"><button type="button" id="generalOpenWorkspace">打开</button><button type="button" id="generalChangeWorkspace">更改…</button></div>
+      </div>
+      <div class="preference-row general-workspace-hint">
+        <span class="sub">更改路径只影响之后创建的 Bot。现有 Bot、历史记录和文件保持原位。</span>
+      </div>
+    </div>
+  </section>
+  <div class="footer"><div id="generalFeedback" role="status"></div>界面原型 · 设置仅在本页保留，路径与已安装浏览器为示例，不修改电脑配置。</div>
+</div>
+<div id="agentsPage" hidden>
+<h1>智能体</h1><p class="hint">首版通过 Claude Code 进行聊天。停用后仍可查看已有记录。</p>
 <section class="section"><div class="sectionHead"><h3>新 Bot 默认配置</h3></div>
 <div class="card default">
 <div class="row"><div class="grow"><b>默认智能体</b><p class="sub">创建 Bot 时采用，可在 Bot 设置中修改。</p></div><select id="defaultAgent" aria-label="默认智能体"></select></div>
@@ -176,16 +279,26 @@ button:disabled{opacity:.45;cursor:default}
 </div></section>
 <section class="section"><div class="sectionHead"><h3>已安装</h3><span class="count" id="installedCount"></span><span class="grow"></span><button id="refresh">⟳　刷新检测</button></div><div class="card" id="installed"></div></section>
 <section class="section"><div class="sectionHead"><h3>可安装</h3><span class="count" id="availableCount"></span><span class="grow"></span><input class="search" id="query" placeholder="搜索智能体…" aria-label="搜索可安装智能体"></div><div class="card" id="available"></div></section>
-<div class="footer"><div id="feedback" role="status"></div>安装、更新均打开对应的官方页面，由你自行操作。完成后返回刷新检测。此原型使用示例检测结果，不会读取本机环境或启动程序。</div>
+<div class="footer"><div id="feedback" role="status"></div>安装与更新入口打开官方页面；随附版本随久而知一起更新。完成后返回刷新检测。此原型使用示例检测结果，不会读取本机环境或启动程序。</div>
 </div><div id="resourcePage" hidden></div></div></div></main>
 </div>
 <dialog id="resourceDialog" aria-label="资源配置"></dialog>
+<dialog id="generalDialog" aria-labelledby="generalPathTitle">
+  <div class="row modalHead"><b class="grow" id="generalPathTitle"></b><button type="button" class="expand" id="generalClosePath" aria-label="关闭">×</button></div>
+  <div class="modalBody">
+    <label for="generalPathInput" class="sub">文件夹路径（模拟目录选择）</label>
+    <input type="text" id="generalPathInput" class="path-input" autocomplete="off" spellcheck="false">
+    <div class="examplePaths" id="generalPathExamples"></div>
+    <p class="sub dialog-note" id="generalPathNote"></p>
+    <p class="error" role="alert" id="generalPathError"></p>
+    <div class="row modalActions"><button type="button" id="generalCancelPath">取消</button><button type="button" id="generalPathSave" class="primary">确认更改</button></div>
+  </div>
+</dialog>
 <script>
 (()=>{'use strict';
 const $=s=>document.getElementById(s);
 const agents=[
-{id:'claude',name:'Claude Code',mark:'✳',bg:'#fff0e6',fg:'#b66b44',installed:true,on:true,adapter:'Claude Agent SDK',command:'claude',model:'default',effort:'default',args:'',env:'',desc:'已检测 · 聊天适配',url:'https://code.claude.com/docs/en/quickstart'},
-{id:'deepseek',name:'DeepSeek Harness',mark:'DS',bg:'#e8efff',fg:'#456dd7',installed:true,on:true,adapter:'ACP',command:'dsh',desc:'已检测 · 聊天适配',url:'https://github.com/deepseek-ai/deepseek-harness'}
+{id:'claude',name:'Claude Code',mark:'✳',bg:'#fff0e6',fg:'#b66b44',installed:true,on:true,adapter:'Claude Agent SDK · TypeScript',command:'',model:'default',effort:'default',args:'',env:'',desc:'已检测 · 聊天适配',url:'https://code.claude.com/docs/en/quickstart'},
 ];
 let chosen='claude',permission='ask',expanded=new Set();
 function make(t,p,v,klass){const n=document.createElement(t);n.textContent=v||'';if(klass)n.className=klass;p.appendChild(n);return n}
@@ -203,7 +316,7 @@ function defaults(){
 function runtimeSettings(panel,a){
  const heading=make('div',panel,'','runtime-title');
  make('b',heading,'聊天运行时');
- make('p',heading,'使用本机安装的版本 · '+a.adapter,'sub');
+ make('p',heading,'默认使用 SDK 随附版本 · '+a.adapter,'sub');
  function change(key,value){a[key]=value;tell('已更新 '+a.name+' 的示例配置。')}
  function input(label,key,placeholder,multi=false){
   const holder=make('label',panel,'','field');make('span',holder,label);
@@ -219,19 +332,14 @@ function runtimeSettings(panel,a){
   n.value=a[key]||defaultValue;n.onchange=()=>change(key,n.value)
  }
  const access=()=>select('权限','permission',[['inherit','继承系统 · '+permissionText(permission)],['ask','请求批准'],['full','完全访问']],'inherit');
- if(a.id==='claude'){
-  input('命令','command','claude 或完整可执行文件路径');
+ {
+  input('命令','command','留空使用随附版本，或填写本机 Claude Code 路径');
   select('模型','model',[['default','智能体默认'],['sonnet','Sonnet'],['opus','Opus'],['haiku','Haiku']],'default');
   select('推理强度','effort',[['default','默认'],['low','低'],['medium','中'],['high','高']],'default');
   access();
   input('启动参数','args','无附加参数',true);
   input('环境变量','env','无默认环境变量（每行 KEY=VALUE）',true);
   make('p',panel,'可自定义供聊天运行时使用的可执行文件、启动参数与环境变量。模型和推理选项为示例；原型中请勿填写密钥。','sub');
- }else{
-  access();
-  input('命令','command','dsh 或完整可执行文件路径');
-  const f=make('div',panel,'','field');make('span',f,'聊天启动参数（固定）');make('div',f,'--profile acp','readonly');
-  make('p',panel,'聊天通过 ACP 运行。若 dsh 不在 PATH 中，可填写可执行文件的完整路径。权限由适配器根据所选策略传递。','sub')
  }
 }
 function draw(){
@@ -271,9 +379,9 @@ draw();
 </script>
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id), root=$('resourcePage'), names={agents:'智能体',mcp:'MCP',skills:'技能'};
+const $=id=>document.getElementById(id), root=$('resourcePage'), names={general:'通用',agents:'智能体',mcp:'MCP',skills:'技能'};
 const bots=['久而知','学习助手','研究助手','写作助手'];
-let page='agents',expanded=null,filter='',serial=10,flash='',selectedTool=null,selectedFile=null;
+let page='general',expanded=null,filter='',serial=10,flash='',selectedTool=null,selectedFile=null;
 const mcp=[
 {id:1,name:'local-notes',desc:'搜索与读取本地笔记',url:'http://localhost:8765/mcp',headers:[],on:true,bots:['学习助手'],sample:true,status:'示例已连接',tools:[{name:'search_notes',description:'按关键词搜索笔记，返回匹配的标题和摘要。',params:{query:{type:'string',description:'搜索关键词'},limit:{type:'integer',description:'最大返回条数'}},required:['query']},{name:'read_note',description:'读取指定笔记的文本。',params:{note_id:{type:'string',description:'笔记标识'}},required:['note_id']}]},
 {id:2,name:'web-research',desc:'网页资料查询',url:'https://example.invalid/mcp',headers:[],on:false,bots:[],sample:true,status:'未检测',tools:[{name:'search_web',description:'查询网页资料。',params:{query:{type:'string',description:'查询内容'}},required:['query']}]}
@@ -287,7 +395,7 @@ function el(tag,p,t='',cls=''){const n=document.createElement(tag);n.textContent
 function button(p,t,fn,cls=''){const n=el('button',p,t,cls);n.type='button';n.onclick=fn;return n}
 function field(p,t,tag,value='',placeholder='',full=false){const l=el('label',p,'',full?'full':'');el('span',l,t,'label');const n=el(tag,l);n.value=value;n.placeholder=placeholder;n.setAttribute('aria-label',t);return n}
 function say(t){flash=t;const n=$('resourceStatus');if(n)n.textContent=t}
-function go(p){page=p;expanded=null;filter='';selectedFile=null;selectedTool=null;flash='';$('agentsPage').hidden=p!=='agents';root.hidden=p==='agents';$('currentPage').textContent=names[p];document.querySelectorAll('[data-page]').forEach(n=>n.dataset.page===p?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current'));if(p!=='agents')draw();document.querySelector('.content').scrollTop=0}
+function go(p){page=p;expanded=null;filter='';selectedFile=null;selectedTool=null;flash='';$('generalPage').hidden=p!=='general';$('agentsPage').hidden=p!=='agents';root.hidden=!['mcp','skills'].includes(p);$('currentPage').textContent=names[p];document.querySelectorAll('[data-page]').forEach(n=>n.dataset.page===p?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current'));if(['mcp','skills'].includes(p))draw();document.querySelector('.content').scrollTop=0}
 document.querySelectorAll('[data-page]').forEach(n=>n.onclick=()=>go(n.dataset.page));
 function data(){return page==='mcp'?mcp:skills}
 function toggle(p,a){const b=button(p,'',()=>{a.on=!a.on;if(page==='mcp')a.status=a.on?'待检测':'未启用';draw()},'toggle');b.setAttribute('aria-pressed',String(a.on));b.setAttribute('aria-label',(a.on?'停用 ':'启用 ')+a.name)}
@@ -496,5 +604,74 @@ function fileViewer(a,path='SKILL.md'){
 
 })();
 
+</script>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const defaults={language:'system',theme:'light',autoStart:false,close:'background',restore:true,download:'~/Downloads',askDownload:false,browser:'system',workspace:'~/Documents/JiuErZhi'};
+const prefs={...defaults};
+const media=window.matchMedia('(prefers-color-scheme: dark)');
+const dialog=$('generalDialog'), pathInput=$('generalPathInput'), error=$('generalPathError');
+let editKey=null;
+function feedback(t){$('generalFeedback').textContent=t}
+function appearance(){document.documentElement.dataset.appearance=prefs.theme==='system'?(media.matches?'dark':'light'):prefs.theme}
+function draw(){
+ $('generalLanguage').value=prefs.language;
+ $('generalTheme').value=prefs.theme;
+ $('generalClose').value=prefs.close;
+ $('generalBrowser').value=prefs.browser;
+ for(const [id,k] of [['generalAutoStart','autoStart'],['generalRestore','restore'],['generalAskDownload','askDownload']])$(id).setAttribute('aria-pressed',String(prefs[k]));
+ $('generalDownloadPath').textContent=prefs.download;
+ $('generalWorkspacePath').textContent=prefs.workspace;
+ $('generalCloseHint').textContent=prefs.close==='background'?'关闭窗口不会中断正在运行的 Bot 任务。':'退出后停止本地后台任务；正在运行的任务需确认。';
+ appearance();
+}
+function select(id,k,msg){
+ $(id).onchange=e=>{prefs[k]=e.target.value;draw();feedback(msg)}
+}
+select('generalLanguage','language','语言偏好已记录；此中文原型不包含其他语言包。');
+select('generalTheme','theme','外观已更新。');
+select('generalClose','close','已更新关闭窗口策略（原型）。');
+select('generalBrowser','browser','已更新外部链接打开方式（原型）。');
+for(const [id,k,msg] of [['generalAutoStart','autoStart','开机自启'],['generalRestore','restore','恢复上次会话'],['generalAskDownload','askDownload','下载前询问']]){
+ $(id).onclick=()=>{prefs[k]=!prefs[k];draw();feedback(msg+'已'+(prefs[k]?'开启':'关闭')+'（原型）。')}
+}
+if(media.addEventListener)media.addEventListener('change',()=>{if(prefs.theme==='system')appearance()});
+function showPath(k){
+ editKey=k;
+ $('generalPathTitle').textContent=k==='download'?'更改文件下载位置':'更改工作区文件夹';
+ $('generalPathNote').textContent=k==='download'?'新下载的文件使用该位置，已有文件不会移动。':'更改仅影响之后创建的 Bot。现有 Bot、文件和会话路径保持不变。';
+ $('generalPathExamples').replaceChildren();
+ const choices=k==='download'?['~/Downloads','~/Documents/JiuErZhi/exports']:['~/Documents/JiuErZhi','~/AI Workspace'];
+ for(const choice of choices){
+  const b=document.createElement('button');b.type='button';b.textContent=choice;b.onclick=()=>{pathInput.value=choice;error.textContent=''};$('generalPathExamples').appendChild(b)
+ }
+ pathInput.value=prefs[k];error.textContent='';dialog.showModal();pathInput.focus();pathInput.select()
+}
+function validPath(v){
+ if(!v||/[\x00-\x1f\x7f]/.test(v)||!(/^(?:~\/|\/|[a-zA-Z]:[\\/]|\\\\)/.test(v)))return false;
+ if(v==='/'||v==='~/'||/^[a-zA-Z]:[\\/]$/.test(v))return false;
+ return !v.split(/[\\/]/).some(p=>p==='.'||p==='..')
+}
+function savePath(){
+ const newPath=pathInput.value.trim();
+ if(!validPath(newPath)){error.textContent='请输入有效的绝对文件夹路径，不使用根目录或上级路径。';return}
+ if(!editKey)return;
+ const changed=editKey;
+ prefs[changed]=newPath;
+ dialog.close();editKey=null;draw();feedback(changed==='workspace'?'已更新新 Bot 的工作区（原型），原有 Bot 保持原位。':'已更新下载位置（原型）。')
+}
+$('generalChangeDownload').onclick=()=>showPath('download');
+$('generalChangeWorkspace').onclick=()=>showPath('workspace');
+$('generalOpenDownload').onclick=()=>feedback('桌面端将通过系统文件管理器打开 '+prefs.download+'；当前原型不访问本机目录。');
+$('generalOpenWorkspace').onclick=()=>feedback('桌面端将通过系统文件管理器打开 '+prefs.workspace+'；当前原型不访问本机目录。');
+$('generalCancelPath').onclick=()=>dialog.close();
+$('generalClosePath').onclick=()=>dialog.close();
+$('generalPathSave').onclick=savePath;
+pathInput.oninput=()=>{error.textContent=''};
+pathInput.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();savePath()}};
+dialog.onclose=()=>{editKey=null};
+draw();
+})();
 </script>
 </body></html>

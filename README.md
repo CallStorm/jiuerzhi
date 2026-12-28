@@ -21,7 +21,7 @@ An open-source, local-first personal AI agent that understands you better over t
 
 ## 一条主会话，多个专题
 
-首次打开 Bot 直接进入主会话。点击顶部「＋」可重新开始主会话，也可选择智能体新建独立会话。需要长期跟进一件事时，可以为它新建专题。比如「第一支短片」和「英语练习」可以共用你希望回答简洁的偏好，各自保留聊天记录、附件和进度。
+首次打开 Bot 直接进入主会话。点击顶部「＋」可重新开始主会话，也可新建独立的 Claude Code 会话。需要长期跟进一件事时，可以为它新建专题。比如「第一支短片」和「英语练习」可以共用你希望回答简洁的偏好，各自保留聊天记录、附件和进度。
 
 ## 一次理想的使用体验
 
@@ -31,9 +31,15 @@ An open-source, local-first personal AI agent that understands you better over t
 
 下个周末，即使换了模型，久而知也能接着上次的清单，帮你安排下一次拍摄。它知道哪些镜头已经拍完，哪些还只是建议。
 
-## 本地优先，自由选择模型
+## 本地优先，保留自己的数据
 
 个人记忆、知识和任务记录优先保存在本地，支持查看、编辑与导出。使用远程模型前，由你决定哪些资料可以发送。即使更换模型，仍能沿用自己的数据和工作进度。
+
+## V0.1 技术路线
+
+桌面端采用 **Electron + TypeScript**。React 负责界面，Node.js 承载本地业务，进程之间通过 Electron IPC 通信。首版只接入 **Claude Code**，使用 Claude Agent SDK 的 TypeScript 版本。久而知维护自己的会话、消息、授权与文件记录，通过 SQLite、Markdown 和本地文件保存个人数据。
+
+基础客户端无需另装 Python 或启动本地 Web 服务。Claude 推理仍需可用的服务和凭据。以上为设计目标，仓库中的 HTML 原型仅演示交互。
 
 ## 设计与开发计划
 
@@ -41,7 +47,7 @@ An open-source, local-first personal AI agent that understands you better over t
 | --- | --- |
 | [产品设计](docs/product.md) | 通用 Agent 的交互方式、主动行为与首版范围 |
 | [Bot 设计总览](docs/bot/README.md) | [会话](docs/bot/sessions.md) · [工作空间](docs/bot/workspace.md) · [记忆与检索](docs/bot/memory.md) · [Agent Runtime](docs/bot/runtime.md) |
-| [系统设置](docs/settings/README.md) | [智能体](docs/settings/agents.md) · [MCP](docs/settings/mcp.md) · [技能](docs/settings/skills.md) · [设置界面原型](docs/settings/system-settings.html) |
+| [系统设置](docs/settings/README.md) | [通用](docs/settings/general.md) · [智能体](docs/settings/agents.md) · [MCP](docs/settings/mcp.md) · [技能](docs/settings/skills.md) · [设置界面原型](docs/settings/system-settings.html) |
 | [技术方案](docs/architecture.md) | 桌面架构、技术选型与评测方法 |
 | [八周原型计划](docs/roadmap.md) | 每周交付、验收场景和需要实测的取舍 |
 
