@@ -76,3 +76,19 @@ it("drops output after abort", async () => {
 it("does not fall back from an invalid override", () => {
   expect(locate({ JIUERZHI_CLAUDE_PATH: "missing" })).toBeUndefined();
 });
+it("reports initialization and redacted retry status without exposing provider errors", async () => {
+  const progress = vi.fn();
+  const events = [
+    { type: "system", subtype: "init" },
+    { type: "system", subtype: "api_retry", error_status: 429 },
+    { ...result, is_error: true, result: "401 private-token" },
+  ];
+  await expect(
+    run(job, new AbortController(), vi.fn(), fake(events).fn, progress),
+  ).rejects.toThrow("failed");
+  const log = JSON.stringify(progress.mock.calls);
+  expect(log).toContain("初始化");
+  expect(log).toContain("限流");
+  expect(log).toContain("鉴权");
+  expect(log).not.toContain("private-token");
+});

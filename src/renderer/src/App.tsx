@@ -111,10 +111,13 @@ function App() {
           {s?.runs.at(-1)?.state === "cancelled" && (
             <small>已停止生成，下一条消息将新开上下文</small>
           )}
+          {s?.runs.at(-1)?.state === "running" && (
+            <small role="status">{s.runs.at(-1)?.detail || "正在生成…"}</small>
+          )}
           {s?.runs.at(-1)?.state === "failed" && (
             <small role="alert">
-              Claude Code
-              请求失败，请检查本机模型配置、网络和登录状态。下一条消息将新开上下文。
+              {s.runs.at(-1)?.detail || "Claude Code 启动失败"}
+              。下一条消息将新开上下文。
             </small>
           )}
           <div ref={end} />

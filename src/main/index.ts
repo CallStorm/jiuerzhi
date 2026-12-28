@@ -59,20 +59,37 @@ handle("send", async (v) => {
         stdio: "ignore",
       });
       let closed = false;
-      const timeout = setTimeout(() => finish(), 180000);
-      function finish(id?: string, stopped = false) {
+      let ready = false;
+      let stage = "正在启动工作进程…";
+      function progress(value: string) {
+        stage = value;
+        if (chat.update(req, runId, { progress: value })) publish(req);
+      }
+      progress(stage);
+      let timeout = setTimeout(
+        () => finish(undefined, false, "工作进程启动超时"),
+        15000,
+      );
+      function finish(
+        id?: string,
+        stopped = false,
+        detail = "请求失败 · " + stage,
+      ) {
         if (closed) return;
         closed = true;
         clearTimeout(timeout);
         cancel = undefined;
         if (
           !stopped &&
-          chat.update(req, runId, { end: id ? "completed" : "failed" })
+          chat.update(req, runId, {
+            end: id ? "completed" : "failed",
+            detail: id ? undefined : detail,
+          })
         ) {
           if (id) bindings.set(req.sessionId, id);
           publish(req);
         }
-        if (!id && child.pid) child.postMessage("abort");
+        if (!id && ready && child.pid) child.postMessage("abort");
         const reap = setTimeout(() => child.kill(), id ? 100 : 3000);
         child.once("exit", () => clearTimeout(reap));
       }
@@ -83,16 +100,29 @@ handle("send", async (v) => {
       child.once("error", () => finish());
       child.on("message", (m) => {
         if (closed) return;
+        if (m?.ready === true && !ready) {
+          ready = true;
+          clearTimeout(timeout);
+          timeout = setTimeout(
+            () => finish(undefined, false, "请求超时 · " + stage),
+            180000,
+          );
+          child.postMessage({
+            path: bin.path,
+            node: bin.node,
+            text: req.text,
+            cwd,
+            resume,
+          });
+          return;
+        }
+        if (typeof m?.progress === "string") {
+          progress(m.progress);
+          return;
+        }
         if (typeof m?.text === "string") {
           if (chat.update(req, runId, { append: m.text })) publish(req);
         } else finish(typeof m?.id === "string" ? m.id : undefined);
-      });
-      child.postMessage({
-        path: bin.path,
-        node: bin.node,
-        text: req.text,
-        cwd,
-        resume,
       });
     } catch {
       cancel?.();

@@ -52,15 +52,22 @@ export class Chat {
   update(
     s: Scope,
     id: string,
-    event: { append: string } | { end: "cancelled" | "completed" | "failed" },
+    event:
+      | { append: string }
+      | { progress: string }
+      | { detail?: string; end: "cancelled" | "completed" | "failed" },
   ) {
     if (this.active?.runId !== id || this.active.sessionId !== s.sessionId)
       return false;
     const h = this.history(s);
-    if ("end" in event) {
+    const run = h.runs.at(-1)!;
+    if ("progress" in event) run.detail = event.progress;
+    else if ("end" in event) {
+      run.detail = event.detail;
       h.runs.at(-1)!.state = event.end;
       this.active = undefined;
     } else {
+      run.detail = undefined;
       const last = h.messages.at(-1)!;
       if (last.role === "user")
         h.messages.push(this.message(id, "assistant", event.append));

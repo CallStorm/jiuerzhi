@@ -22,6 +22,7 @@ export type Snapshot = Scope & {
   messages: Message[];
   runs: {
     runId: string;
+    detail?: string;
     state: "running" | "completed" | "cancelled" | "failed";
   }[];
 };
