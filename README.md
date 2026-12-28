@@ -41,6 +41,7 @@ An open-source, local-first personal AI agent that understands you better over t
 | --- | --- |
 | [产品设计](docs/product.md) | 通用 Agent 的交互方式、主动行为与首版范围 |
 | [Bot 设计总览](docs/bot/README.md) | [会话](docs/bot/sessions.md) · [工作空间](docs/bot/workspace.md) · [记忆与检索](docs/bot/memory.md) · [Agent Runtime](docs/bot/runtime.md) |
+| [系统设置](docs/settings/README.md) | [智能体配置](docs/settings/agents.md) · [设置界面原型](docs/settings/system-agents.html) |
 | [技术方案](docs/architecture.md) | 桌面架构、技术选型与评测方法 |
 | [八周原型计划](docs/roadmap.md) | 每周交付、验收场景和需要实测的取舍 |
 

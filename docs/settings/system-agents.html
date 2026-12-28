@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>久而知 · 系统设置 / 智能体</title>
+<style>
+:root{color-scheme:light;--ink:#24334b;--muted:#73839a;--line:#e6ecf4;--blue:#3678e9;--pale:#edf4ff;--bg:#f5f8fc}
+*{box-sizing:border-box}
+body{margin:0;font:13px/1.5 system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff}
+.shell{display:flex;height:100vh;height:min(100dvh,720px);max-width:1320px;margin:auto;overflow:hidden;border:1px solid #dfe7f1;border-radius:13px}
+aside{width:184px;background:var(--bg);padding:16px 12px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px;flex:none}
+.brand{display:flex;gap:9px;align-items:center;font-weight:650;font-size:16px;margin-bottom:18px}
+.brand span{background:var(--blue);color:white;border-radius:8px;width:30px;height:30px;display:grid;place-items:center}
+.hint,.sub{font-size:12px;color:var(--muted)}
+.nav{background:#e4eeff;color:#2463cc;font-weight:600;border-radius:8px;padding:9px 12px;display:flex;gap:10px;align-items:center}
+.bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:13px}
+main{min-width:0;flex:1;display:flex;flex-direction:column}
+header{padding:13px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
+header b{font-size:14px}.local{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:12px}.dot{width:7px;height:7px;background:#49ac8c;border-radius:100%;flex:none}
+.content{flex:1;overflow:auto;scrollbar-width:thin;padding:16px 24px 24px}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:20px;margin:0 0 2px;letter-spacing:.1px}h3{font-size:13px;margin:0}p{margin:3px 0 0}
+.section{margin-top:20px}.sectionHead,.row{display:flex;align-items:center;gap:9px;min-width:0}.sectionHead{margin-bottom:7px}.grow{flex:1;min-width:0}
+.count{font-size:11px;color:#657891;background:#eef2f8;border-radius:6px;padding:2px 6px}
+.card{border:1px solid var(--line);border-radius:11px;background:#fff;overflow:hidden}
+.default{padding:11px 13px;background:linear-gradient(115deg,#f2f7ff,#fff 65%)}.default .row+.row{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+select,button,a.install,input{font:inherit;color:inherit;min-width:0;outline-color:var(--blue);border:1px solid var(--line);border-radius:7px;background:#fff;padding:6px 10px}
+button,a.install,select{cursor:pointer}
+button:hover,a.install:hover{background:#edf4ff;color:#215fc6;border-color:#b9d1fc}
+a.install{text-decoration:none;color:#2866cd;white-space:nowrap;font-size:12px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+select{max-width:55%;text-overflow:ellipsis}
+.search{width:150px;font-size:12px}
+.agent{padding:8px 12px;min-height:54px}.agent+.agent,.agent+.details,.details+.agent{border-top:1px solid var(--line)}
+.mark{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;font-size:14px;font-weight:700;flex:none}
+.name{font-weight:600;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.name .state{font-size:10px;font-weight:400;color:#8292a8}
+.summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toggle{width:31px;height:18px;border:0;border-radius:12px;padding:2px;background:#c5d0df;flex:none;display:flex;align-items:center}
+.toggle:after{content:"";width:14px;height:14px;background:white;border-radius:50%;box-shadow:0 1px 3px #1232}
+.toggle[aria-pressed=true]{background:var(--blue);justify-content:flex-end}
+.toggle[aria-disabled=true]{opacity:.45;cursor:default}
+.expand{border:0;background:none;padding:4px 6px;font-size:16px;color:#69819a}
+.details{background:#f8faff;padding:10px 14px 12px 53px}
+.details+.agent{border-top:1px solid var(--line)}
+.details .row+.row{margin-top:9px}.details .sub{line-height:1.5}
+.footer{margin-top:14px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:9px}
+#feedback{color:#2866cd;min-height:18px;font-size:12px}
+@media(max-width:850px){aside{width:148px;padding:12px 9px}.content{padding:12px 16px}.section{margin-top:15px}header{padding:10px 16px}}
+@media(max-width:600px){aside{display:none}.content{padding:12px}.default .row{flex-wrap:wrap}.default select{max-width:100%;width:100%}.local{font-size:11px}.search{width:110px}.agent{padding:8px}.details{padding-left:12px}}
+/* Expanded chat runtime settings */
+.runtime-title{margin-bottom:9px}
+.runtime-title .sub{margin-top:2px}
+.field{display:block;margin:8px 0}
+.field>span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.field input,.field textarea{display:block;width:100%;border:1px solid var(--line);border-radius:7px;background:white;padding:6px 9px;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink);outline-color:var(--blue);resize:vertical}
+.field textarea{min-height:35px}
+.config-row{min-height:32px;display:flex;align-items:center;gap:10px;margin:9px 0}
+.config-row>span{flex:1;color:var(--muted);font-size:12px}
+.config-row select{max-width:70%;padding:4px 8px;font-size:12px}
+.readonly{border:1px solid var(--line);border-radius:7px;background:#edf2f8;padding:7px 9px;font:12px ui-monospace,monospace;overflow-wrap:anywhere}
+.details .sub{margin-top:4px}
+.details .action{display:flex;align-items:center;gap:10px;margin-top:10px}
+.details .action a{font-size:11px}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside><div class="brand"><span>知</span>久而知</div><div class="hint">系统设置</div><div class="nav" aria-current="page">◈　智能体</div><div class="bottom sub">本机环境<br>个人工作空间</div></aside>
+<main>
+<header><b>系统设置 <span class="hint">　/　</span> 智能体</b><span class="local"><i class="dot"></i>本机 · 示例环境</span></header>
+<div class="content"><div class="wrap">
+<h1>智能体</h1><p class="hint">管理 Bot 可使用的智能体。所有智能体统一通过聊天界面使用。</p>
+<section class="section"><div class="sectionHead"><h3>新 Bot 默认配置</h3></div>
+<div class="card default">
+<div class="row"><div class="grow"><b>默认智能体</b><p class="sub">创建 Bot 时采用，可在 Bot 设置中修改。</p></div><select id="defaultAgent" aria-label="默认智能体"></select></div>
+<div class="row"><div class="grow"><b>默认权限</b><p class="sub">用于继承系统权限的智能体。</p></div><select id="permission" aria-label="默认权限"><option value="ask">请求批准</option><option value="full">完全访问</option></select></div>
+</div></section>
+<section class="section"><div class="sectionHead"><h3>已安装</h3><span class="count" id="installedCount"></span><span class="grow"></span><button id="refresh">⟳　刷新检测</button></div><div class="card" id="installed"></div></section>
+<section class="section"><div class="sectionHead"><h3>可安装</h3><span class="count" id="availableCount"></span><span class="grow"></span><input class="search" id="query" placeholder="搜索智能体…" aria-label="搜索可安装智能体"></div><div class="card" id="available"></div></section>
+<div class="footer"><div id="feedback" role="status"></div>安装、更新均打开对应的官方页面，由你自行操作。完成后返回刷新检测。此原型使用示例检测结果，不会读取本机环境或启动程序。</div>
+</div></div></main>
+</div>
+<script>
+(()=>{'use strict';
+const $=s=>document.getElementById(s);
+const agents=[
+{id:'claude',name:'Claude Code',mark:'✳',bg:'#fff0e6',fg:'#b66b44',installed:true,on:true,adapter:'Claude Agent SDK',command:'claude',model:'default',effort:'default',args:'',env:'',desc:'已检测 · 聊天适配',url:'https://code.claude.com/docs/en/quickstart'},
+{id:'deepseek',name:'DeepSeek Harness',mark:'DS',bg:'#e8efff',fg:'#456dd7',installed:true,on:true,adapter:'ACP',command:'dsh',desc:'已检测 · 聊天适配',url:'https://github.com/deepseek-ai/deepseek-harness'}
+];
+let chosen='claude',permission='ask',expanded=new Set();
+function make(t,p,v,klass){const n=document.createElement(t);n.textContent=v||'';if(klass)n.className=klass;p.appendChild(n);return n}
+function btn(p,t,fn,cls){const n=make('button',p,t,cls);n.type='button';n.onclick=fn;return n}
+function tell(v){$('feedback').textContent=v}
+function permissionText(value){return value==='full'?'完全访问':'请求批准'}
+function defaults(){
+ const enabled=agents.filter(a=>a.installed&&a.on);
+ if(!enabled.some(a=>a.id===chosen))chosen=enabled[0]?.id||'';
+ const node=$('defaultAgent');node.replaceChildren();
+ if(!enabled.length){const opt=make('option',node,'暂无可用智能体');opt.value='';node.disabled=true}else{
+ node.disabled=false;for(const a of enabled){const opt=make('option',node,a.name);opt.value=a.id}
+ }node.value=chosen;
+}
+function runtimeSettings(panel,a){
+ const heading=make('div',panel,'','runtime-title');
+ make('b',heading,'聊天运行时');
+ make('p',heading,'使用本机安装的版本 · '+a.adapter,'sub');
+ function change(key,value){a[key]=value;tell('已更新 '+a.name+' 的示例配置。')}
+ function input(label,key,placeholder,multi=false){
+  const holder=make('label',panel,'','field');make('span',holder,label);
+  const n=make(multi?'textarea':'input',holder);
+  if(!multi)n.type='text';else n.rows=2;
+  n.value=a[key]||'';n.placeholder=placeholder;n.setAttribute('aria-label',a.name+' '+label);
+  n.oninput=()=>{change(key,n.value)}
+ }
+ function select(label,key,options,defaultValue){
+  const r=make('label',panel,'','config-row');make('span',r,label);
+  const n=make('select',r);n.setAttribute('aria-label',a.name+' '+label);
+  for(const [v,t] of options){const o=make('option',n,t);o.value=v}
+  n.value=a[key]||defaultValue;n.onchange=()=>change(key,n.value)
+ }
+ const access=()=>select('权限','permission',[['inherit','继承系统 · '+permissionText(permission)],['ask','请求批准'],['full','完全访问']],'inherit');
+ if(a.id==='claude'){
+  input('命令','command','claude 或完整可执行文件路径');
+  select('模型','model',[['default','智能体默认'],['sonnet','Sonnet'],['opus','Opus'],['haiku','Haiku']],'default');
+  select('推理强度','effort',[['default','默认'],['low','低'],['medium','中'],['high','高']],'default');
+  access();
+  input('启动参数','args','无附加参数',true);
+  input('环境变量','env','无默认环境变量（每行 KEY=VALUE）',true);
+  make('p',panel,'可自定义供聊天运行时使用的可执行文件、启动参数与环境变量。模型和推理选项为示例；原型中请勿填写密钥。','sub');
+ }else{
+  access();
+  input('命令','command','dsh 或完整可执行文件路径');
+  const f=make('div',panel,'','field');make('span',f,'聊天启动参数（固定）');make('div',f,'--profile acp','readonly');
+  make('p',panel,'聊天通过 ACP 运行。若 dsh 不在 PATH 中，可填写可执行文件的完整路径。权限由适配器根据所选策略传递。','sub')
+ }
+}
+function draw(){
+ defaults();
+ const installed=agents.filter(a=>a.installed),available=agents.filter(a=>!a.installed);
+ $('installedCount').textContent=installed.length+' 已检测';
+ $('availableCount').textContent=available.length+' 个';$('query').hidden=!available.length;
+ for(const [host,items] of [[$('installed'),installed],[$('available'),available.filter(a=>a.name.toLowerCase().includes($('query').value.trim().toLowerCase()))]]){
+ host.replaceChildren();
+ if(!items.length){make('div',host,host===$('available')&&!available.length?'当前支持的智能体均已检测到。':'没有匹配的智能体','agent sub');continue}
+ for(const a of items){
+ const row=make('div',host,'','agent row');const mark=make('span',row,a.mark,'mark');mark.style.background=a.bg;mark.style.color=a.fg;
+ const info=make('div',row,'','grow');const title=make('div',info,a.name,'name');
+ if(a.id===chosen)make('span',title,'默认','state');make('div',info,a.installed?(a.on?'已启用':'已停用')+' · '+a.adapter:a.desc,'summary sub');
+ if(a.installed){
+ const update=make('a',row,'更新','install');update.href=a.url;update.target='_blank';update.rel='noopener noreferrer';update.title='打开 '+a.name+' 官方页面，自行更新';update.setAttribute('aria-label','更新 '+a.name+'（打开官方页面）');
+ const toggle=btn(row,'',()=>{a.on=!a.on;draw();tell(a.name+(a.on?' 已启用':' 已停用。已有会话保留，停用后不可新建运行。'))},'toggle');
+ toggle.setAttribute('aria-pressed',String(a.on));toggle.setAttribute('aria-label',(a.on?'停用':'启用')+' '+a.name);
+ }else{const link=make('a',row,'安装 ↗','install');link.href=a.url;link.target='_blank';link.rel='noopener noreferrer'}
+ const exp=btn(row,expanded.has(a.id)?'⌄':'›',()=>{expanded.has(a.id)?expanded.delete(a.id):expanded.add(a.id);draw()},'expand');exp.setAttribute('aria-expanded',String(expanded.has(a.id)));exp.setAttribute('aria-label',a.name+' 的配置');
+ if(expanded.has(a.id)){
+ const panel=make('div',host,'','details');
+ if(a.installed)runtimeSettings(panel,a);
+ else make('p',panel,'安装完成后返回本页刷新检测。需通过聊天协议兼容性检查后才可启用。','sub');
+ const action=make('div',panel,'','action');
+ const aLink=make('a',action,'官方文档 ↗','install');aLink.href=a.url;aLink.target='_blank';aLink.rel='noopener noreferrer';
+ }
+ }
+ }
+}
+$('defaultAgent').onchange=e=>{chosen=e.target.value;draw();tell('已更新新 Bot 的默认智能体。')};
+$('permission').onchange=e=>{permission=e.target.value;draw();tell('已更新默认权限。此原型不会执行任何本机操作。')};
+$('query').oninput=draw;
+$('refresh').onclick=()=>{draw();tell('模拟检测完成。示例安装状态保持不变。')};
+draw();
+})();
+</script>
+</body></html>
