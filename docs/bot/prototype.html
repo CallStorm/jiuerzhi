@@ -116,11 +116,102 @@ nav{min-width:0;flex:none}
 .launch .choice:nth-of-type(4) .badge{background:#ffede4;color:#be6434}
 .launch .reset{background:#d73c4d;color:white}
 .launch p{color:#62728a}
+
+/* Personal memory center */
+#centerEntry{padding:9px 10px;gap:9px;flex:none;margin:0 0 14px;font-weight:600;color:#455a78}
+#centerEntry svg{color:#3777dd;width:19px;height:19px}
+#centerEntry.on{background:#e2edff;color:#1e5cc6}
+#centerEntry small{color:#fff;font-weight:600;background:#407eef;border-radius:6px;text-align:center;min-width:18px;line-height:18px;margin-left:auto}
+#content .personalLink{width:100%;display:block;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:6px;color:#3264a8}
+main.showCenter{max-height:none}
+.showCenter>article,.showCenter>#side{display:none}
+#center:not([hidden]){display:flex;flex-direction:column;flex:1;min-width:0;color:#1c304b;--line:#e5ebf4;--blue:#2867d9;--sub:#697d98}
+#center small{color:var(--sub)}
+#center .mtop{padding:18px 24px 13px;gap:12px}
+#center .mtop h1{font-size:20px;line-height:1.5;margin:0;letter-spacing:.4px}
+#center .mtop .local{font-size:12px;color:#62789a;gap:5px}
+#center .mtop .local svg{width:15px}
+#center .primary,.memAction{display:inline-flex;gap:5px;align-items:center;justify-content:center;font-weight:550;padding:7px 12px;white-space:nowrap}
+#center .primary{background:#2e6fe6;box-shadow:0 2px 5px #406fd423}
+#center .primary:hover{background:#1f5ccc}
+#center .memAction{border:1px solid #dfe6f0;background:white;color:#3a516e;padding:5px 10px}
+#center .memAction:hover{color:var(--blue);background:#f4f8ff}
+#center .memAction svg{width:15px}
+#center .mTabs{border-bottom:1px solid var(--line);padding:0 23px;gap:24px;flex:none}
+#center .mTabs button{border-radius:0;padding:8px 1px 10px;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+#center .mTabs button[aria-pressed=true],#center .mTabs button:hover{color:var(--blue);border-color:currentColor;background:none;font-weight:600}
+#center .mCount{font-size:11px;line-height:17px;padding:0 6px;background:#eef3fa;border-radius:6px;color:#617792}
+#center [aria-pressed=true] .mCount{background:#e9f1ff;color:var(--blue)}
+#center .mBody{display:grid;grid-template-columns:minmax(305px,1.12fr) minmax(315px,1fr);min-height:0;flex:1}
+#center .mLeft{min-width:0;min-height:0;display:flex;flex-direction:column}
+#center .filters{padding:16px 18px 9px;display:flex;gap:8px;flex-wrap:wrap}
+#center .filters label{display:flex;align-items:center;gap:6px;flex:auto;min-width:100%;padding:0 10px;border:1px solid #dce5f1;border-radius:9px;color:#8396b0;background:#f8fafd}
+#center .filters label:focus-within{border-color:#5794f6}
+#center .filters input{outline:0;border:none;padding:7px 0;background:transparent}
+#center .filters input::placeholder{color:#8194ae}
+#center .filters select{flex:1;padding:5px 7px;color:#526680;font-size:12px}
+#center .mList,#center .mDetail{min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#d8e1ef transparent}
+#center .mList{padding:2px 10px 16px;flex:1}
+#center .memo{display:flex;align-items:flex-start;width:100%;text-align:left;gap:11px;border-radius:11px;line-height:1.55;padding:13px 12px;border:1px solid transparent;margin:2px 0}
+#center .memo:hover{background:#f5f8fd}
+#center .memo[aria-pressed=true]{background:#edf4ff;border:1px solid #cedfff;color:inherit}
+#center .memo .txt{font-size:14px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+#center .memo small{font-size:11.5px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#center .stamp{display:inline-grid;place-items:center;flex:none;width:33px;height:33px;margin-top:1px;border-radius:10px;color:var(--ink);background:var(--tint)}
+#center .stamp svg{width:18px;height:18px}
+#center .mDetail{border-left:1px solid var(--line);padding:20px clamp(16px,2vw,32px);background:linear-gradient(165deg,#f5f9ff,white 36%)}
+#center .mDetail .mText{font-size:17px;line-height:1.7;font-weight:570;white-space:pre-wrap;overflow-wrap:anywhere;margin:15px 0}
+#center .mDetail p{font-size:12px;color:var(--sub);line-height:1.7;margin:6px 0 12px}
+#center .mDetail h2{font-size:14px;margin:0;font-weight:620}
+#center .mDetail .mGroup{border-top:1px solid var(--line);padding-top:15px;margin-top:17px}
+#center .mDetail .mMeta{display:grid;grid-template-columns:auto 1fr;gap:7px 17px;color:#4e627d;overflow-wrap:anywhere;font-size:12px}
+#center .mDetail .mWho{display:flex;gap:7px;align-items:center;padding:6px 0;line-height:1.4;overflow-wrap:anywhere}
+#center .mWho .avatar{font-size:17px;width:26px;height:26px;border-radius:8px}
+#center .mWho input[type=checkbox]{cursor:pointer;appearance:none;padding:0;border-radius:18px;width:32px;height:18px;border:none;background:#c4cfde;position:relative;flex:none;margin:0}
+#center .mWho input[type=checkbox]:after{position:absolute;content:"";left:2px;top:2px;border-radius:50%;width:14px;height:14px;background:white;box-shadow:0 1px 2px #25496e42}
+#center .mWho input:checked{background:#3376ed}
+#center .mWho input:checked:after{left:16px}
+#center .mForm>label{display:block;font-size:12px;margin-top:14px;color:#556a87}
+#center .mForm textarea,#center .mForm select{margin-top:4px;font-size:14px;color:#182f50}
+#center .mForm textarea{resize:vertical}
+#center .warn{color:#c64242}
+#center .mFoot{border-top:1px solid var(--line);padding:8px 20px;font-size:11px;color:#798ba3;justify-content:space-between;flex-wrap:wrap}
+#center .mEmpty{color:#7588a0;text-align:center;padding:40px 10px}
+#center .mBack,#center .mMenu{display:none}
+#center .mMsg{color:#2267c9}
+#center .mDetail .mConfirm{padding:12px;background:#fff5f3;border-radius:10px;overflow-wrap:anywhere}
+#center .mDetail .mLog{margin:12px 0;border-left:2px solid #bcd4fb;padding-left:12px;overflow-wrap:anywhere}
+#center .mDetail .mLog small{margin:4px 0}
+#center button:focus-visible,#centerEntry:focus-visible{outline:2px solid #307aea;outline-offset:1px}
+@media(max-width:835px){
+ #center .mBody{display:flex;flex-direction:column}
+ #center .mLeft,#center .mDetail{flex:1}
+ #center .mDetail{border:0;display:none}
+ #center.drill .mLeft{display:none}
+ #center.drill .mDetail{display:block}
+ #center .mBack{display:flex;margin:0 0 12px;padding:3px;color:var(--blue)}
+}
+@media(max-width:700px){
+ #center .mMenu{display:flex}
+ #center .mtop{padding:12px;gap:6px}
+ #center .mtop h1{font-size:17px}
+ #center .mtop .local{display:none}
+ #center .mTabs{padding:0 15px;gap:18px}
+ #center .mFoot{padding:6px 12px;gap:1px}
+}
+#centerEntry{white-space:nowrap}
+#center .mList,.mDetail{overscroll-behavior:contain}
+#center .mDetail .mGroup button{white-space:nowrap}
+#center .mDetail .mGroup .row{flex-wrap:wrap}
+#center .mDetail .mForm input[type=checkbox]{width:32px}
+@media(max-width:1000px){#centerEntry{gap:5px;font-size:12px;padding:8px 6px}}
+@media(max-width:380px){#center .mTabs{gap:10px;padding:0 10px}#center .mtop .primary{padding:6px 8px}}
+
 </style>
-<main><aside><div class="row brand"><i>知</i><b class="grow">久而知</b><small>JiuErZhi</small></div><input id="filter" placeholder="搜索 Bot     ⌘ K"><div class="row" style="margin-top:12px"><small class="grow">我的 Bot</small><button id="plus">＋</button></div><div id="list"></div><button id="create" style="border:1px dashed #bdcde3;margin-top:8px;color:#326bc8">＋ 新建 Bot</button><small style="margin-top:auto;padding:12px 3px">●　本机工作空间</small></aside>
+<main><aside><div class="row brand"><i>知</i><b class="grow">久而知</b><small>JiuErZhi</small></div><button id="centerEntry" class="row"></button><input id="filter" placeholder="搜索 Bot     ⌘ K"><div class="row" style="margin-top:12px"><small class="grow">我的 Bot</small><button id="plus">＋</button></div><div id="list"></div><button id="create" style="border:1px dashed #bdcde3;margin-top:8px;color:#326bc8">＋ 新建 Bot</button><small style="margin-top:auto;padding:12px 3px">●　本机工作空间</small></aside>
 <article><header><button id="mobile">☰</button><div class="avatar" id="face"></div><div class="grow" style="overflow:hidden"><b id="title">久而知</b><small id="status">在线 · Claude Code</small></div><button id="search" title="搜索消息" aria-label="搜索消息"></button><button id="toggle" aria-controls="side" aria-label="侧边栏" title="展开侧边栏" aria-expanded="false"></button></header><nav></nav><section><div class="wrap" id="messages"></div></section>
 <div class="wrap" style="margin:0 auto"><div class="composer"><textarea id="draft" placeholder="发消息，或添加文件…" rows="2"></textarea><div class="row"><button id="attach" title="添加文件">＋</button><input type="file" id="upload" hidden><small class="grow" id="attachment" style="overflow:hidden;white-space:nowrap"></small><select id="model" aria-label="Claude 模型"></select><button id="usage" title="上下文用量" style="font-size:12px;color:#3978ed">◔ 32%</button><button class="primary" id="send" aria-label="发送">↑</button></div></div><footer>▣ 本机 · Mac　 /　<span id="folder"></span><span class="grow"></span>交互原型 · 模拟回复</footer></div></article>
-<div id="side" hidden><div class="row" id="head"><div id="rail" role="tablist" aria-label="Bot 侧栏"></div><button id="fold" title="收起侧边栏" aria-label="收起侧边栏"></button></div><div id="content" role="tabpanel"></div></div></main>
+<div id="side" hidden><div class="row" id="head"><div id="rail" role="tablist" aria-label="Bot 侧栏"></div><button id="fold" title="收起侧边栏" aria-label="收起侧边栏"></button></div><div id="content" role="tabpanel"></div></div><div id="center" hidden></div></main>
 <dialog><div class="row"><h3 class="grow"></h3><button id="close">✕</button></div><div id="panel"></div></dialog>
 <script>
 (function(){
@@ -142,9 +233,9 @@ let b=bots[0];
 const doc='Agent 学习路线.md',plan='第一周　搭建 Bot，保存和恢复会话。\n第二周　接入工具，处理权限与失败。\n第三周　管理长期记忆，验证跨会话召回。\n第四周　执行多步任务，用真实输入评测结果。';
 b.tabs.push(chat('Agent Runtime'),chat('产品设计'));b.files.push(doc);b.memory.push('偏好边学边做','每周安排一个实践任务');b.dates=[null,null];
 b.home.msg.push({me:true,text:'结合我之前收藏的资料，帮我整理一份 Agent 学习路线。'},{text:'结合你边学边做的习惯，我把学习路线拆成了四周。建议先做一个能持续对话的 Bot，再加入工具调用、记忆和任务执行。',plan:true});
-function choose(x){if(b!==x)group=0;b=x;b.unread=false;q('aside').classList.remove('show');render()}
+function choose(x){if(inCenter&&!leaveCenter())return;if(b!==x)group=0;b=x;b.unread=false;q('aside').classList.remove('show');render()}
 function list(){const box=id('list');box.replaceChildren();bots.filter(x=>x.name.toLowerCase().includes(id('filter').value.toLowerCase())).forEach(x=>{
-const r=el('div',box,'','row bot '+(b===x?'on':''));el('div',r,x.icon,'avatar');const s=el('span',r,(x.unread?'● ':'')+x.name,'grow');el('small',s,x.enabled?(x.current.msg.at(-1)?.text||x.role||'开始对话'):'已暂停');r.onclick=()=>choose(x);r.oncontextmenu=e=>e.preventDefault()})}
+const r=el('div',box,'','row bot '+(b===x&&!inCenter?'on':''));el('div',r,x.icon,'avatar');const s=el('span',r,(x.unread?'● ':'')+x.name,'grow');el('small',s,x.enabled?(x.current.msg.at(-1)?.text||x.role||'开始对话'):'已暂停');r.onclick=()=>choose(x);r.oncontextmenu=e=>e.preventDefault()})}
 let launcher=null,trigger=null;
 for(const t of b.tabs.slice(1))t.model=b.model;
 function dismiss(){
@@ -233,7 +324,7 @@ id('fold').onclick=()=>openSide('');
 let treeMenu=null;
 function closeTreeMenu(){if(treeMenu){treeMenu.remove();treeMenu=null}}
 document.addEventListener('pointerdown',e=>{if(treeMenu&&!treeMenu.contains(e.target))closeTreeMenu()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.open){if(launcher){const target=trigger;dismiss();target.focus()}else if(treeMenu)closeTreeMenu();else openSide('')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.open&&!inCenter){if(launcher){const target=trigger;dismiss();target.focus()}else if(treeMenu)closeTreeMenu();else openSide('')}});
 content.addEventListener('scroll',closeTreeMenu);
 function openSide(key){
  dismiss();
@@ -422,6 +513,11 @@ function memoryPage(history=false){
  for(const event of b.log){const card=box();el('b',card,event.action);el('small',card,event.time);el('div',card,event.text)}
  return
  }
+ const personal=records.filter(r=>!r.pending&&r.to.includes(b.path));
+ const access=box();const bar2=el('div',access,'','row');el('b',bar2,'已授权的个人记忆','grow');btn(bar2,'个人记忆中心 ↗',()=>enterCenter(b.path),'mini');
+ if(!personal.length)el('small',access,'这个 Bot 还没有获准使用个人记忆。');
+ for(const r of personal){const p=btn(access,r.text,()=>enterCenter('',r.key),'personalLink');p.title='查看个人记忆'}
+ heading('Bot 独立记忆');
  const add=el('div',content,'','row'),n=field(add,'','记住新的内容…');
  const save=()=>{const v=n.value.trim();if(!v)return;if(b.memory.length>=200){n.value='';n.placeholder='已达到 200 行';return}
  b.memory.unshift(v);b.dates.unshift(stamp());record('新增',v);go(3)};
@@ -431,6 +527,7 @@ function memoryPage(history=false){
  const entries=box();
  b.memory.forEach((text,i)=>{
  const card=el('div',entries,'','entry');el('div',card,text);const row=el('div',card,'','row');el('small',row,b.dates[i]?b.dates[i]+' · 手动':'示例 · 主会话','grow');
+ btn(row,'转为个人记忆',()=>promote(i),'mini');
  btn(row,'编辑',()=>{card.replaceChildren();const f=field(card,text,'记忆内容');const ok=()=>{const v=f.value.trim();if(!v)return;if(v!==text){record('编辑',text+' → '+v);b.memory[i]=v;b.dates[i]=stamp()}go(3)};btn(card,'保存',ok,'mini');btn(card,'取消',()=>go(3),'mini');f.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)ok()};f.focus()},'mini');
  btn(row,'删除',()=>{row.replaceChildren();el('small',row,'历史记录会保留原文','grow');btn(row,'取消',()=>go(3),'mini');btn(row,'确认删除',()=>{record('删除',text);b.memory.splice(i,1);b.dates.splice(i,1);go(3)},'mini danger')},'mini danger')
  })
@@ -479,7 +576,7 @@ function settings(i){
  for(const [k,t] of [['approval','需要权限'],['notify','任务完成'],['failed','无法完成']])switcher(b,k,t).disabled=!!b.mute;
  if(bots.length>1){
  const actions=el('div',content,'','row');actions.style.marginTop='12px';
- btn(actions,'删除 Bot',()=>{actions.replaceChildren();el('span',actions,'确认删除此 Bot？','grow');btn(actions,'取消',paint);btn(actions,'确定删除',()=>{bots.splice(bots.indexOf(b),1);choose(bots[0]);openSide('profile')},'danger')},'danger')
+ btn(actions,'删除 Bot',()=>{actions.replaceChildren();el('span',actions,'确认删除此 Bot？','grow');btn(actions,'取消',paint);btn(actions,'确定删除',()=>{for(const r of records){if(r.to.includes(b.path)){r.to=r.to.filter(x=>x!==b.path);logChange(r,'已删除 Bot，撤回其访问权限')}}bots.splice(bots.indexOf(b),1);choose(bots[0]);openSide('profile')},'danger')},'danger')
  }
  }else if(i===1){
  heading('Bot 名称');const n=field(content,b.name,'名称');heading('描述与职责');const a=el('textarea',content);a.rows=5;a.value=b.role;
@@ -495,13 +592,252 @@ function settings(i){
  }else manageSkills(i===8)
 }
 
-function create(){popup('新建 Bot');const row=el('div',panel,'','row');const icon=btn(row,'🐳',()=>{const icons=['🐳','🐰','🐱','🦊','🐻','🐼'];icon.textContent=icons[(icons.indexOf(icon.textContent)+1)%icons.length]},'avatar');icon.title='切换头像';const name=field(row,'','Bot 名称');const role=el('textarea',el('label',panel));role.placeholder='它是谁，负责做什么（选填）';role.rows=4;el('div',panel,'电脑　 本机 · Mac　　 智能体　 Claude Code');el('small',panel,'自动创建独立工作空间');const r=el('div',panel,'','row actions');btn(r,'取消',()=>dlg.close());function save(){if(!name.value.trim()){name.focus();return}const x=bot(name.value.trim(),icon.textContent,role.value);bots.push(x);id('filter').value='';dlg.close();choose(x)}btn(r,'创建',save,'primary');panel.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter'&&panel.contains(name))save()};name.focus()}
+function create(){if(inCenter&&!leaveCenter())return;popup('新建 Bot');const row=el('div',panel,'','row');const icon=btn(row,'🐳',()=>{const icons=['🐳','🐰','🐱','🦊','🐻','🐼'];icon.textContent=icons[(icons.indexOf(icon.textContent)+1)%icons.length]},'avatar');icon.title='切换头像';const name=field(row,'','Bot 名称');const role=el('textarea',el('label',panel));role.placeholder='它是谁，负责做什么（选填）';role.rows=4;el('div',panel,'电脑　 本机 · Mac　　 智能体　 Claude Code');el('small',panel,'自动创建独立工作空间');const r=el('div',panel,'','row actions');btn(r,'取消',()=>dlg.close());function save(){if(!name.value.trim()){name.focus();return}const x=bot(name.value.trim(),icon.textContent,role.value);bots.push(x);id('filter').value='';dlg.close();choose(x)}btn(r,'创建',save,'primary');panel.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter'&&panel.contains(name))save()};name.focus()}
 function send(){const c=b.current;if(!b.enabled||(!c.file&&!draft.value.trim()))return;c.time=new Date().toTimeString().slice(0,5);c.msg.push({me:true,text:[c.file,draft.value.trim()].filter(Boolean).join('\n')},{text:'已收到，消息保留在「'+c.name+'」。此预览未连接模型。'});c.draft=c.file='';render();draft.focus()}
 draft.oninput=()=>b.current.draft=draft.value;draft.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}};
 id('send').onclick=send;id('create').onclick=id('plus').onclick=create;id('filter').oninput=list;id('model').onchange=e=>{if(b.current===b.home)b.model=e.target.selectedIndex;else b.current.model=e.target.selectedIndex;render();if(active==='settings'&&group===2)paint()};id('usage').onclick=()=>info('上下文用量','示例用量 41K / 128K');id('mobile').onclick=()=>q('aside').classList.add('show');q('article').addEventListener('click',e=>{if(e.target!==id('mobile'))q('aside').classList.remove('show')});
 id('attach').onclick=()=>id('upload').click();id('upload').onchange=e=>{const f=e.target.files[0];if(f){b.current.file=f.name;b.files.push(f.name);e.target.value='';render()}};id('attachment').onclick=()=>{b.current.file='';render()};
 id('search').onclick=()=>{popup('搜索会话消息');const n=field(panel,'','输入关键词');const results=el('div',panel);n.oninput=()=>{results.replaceChildren();for(const t of b.tabs)for(const m of t.msg)if(n.value&&m.text.includes(n.value))btn(results,t.name+' · '+m.text,()=>{t.hidden=false;b.current=t;done()},'item')};n.focus()};
 document.addEventListener('keydown',e=>{if(!dlg.open&&(e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();q('aside').classList.add('show');id('filter').focus()}});
+// In-memory desktop prototype. No model, account, persistent storage or network.
+Object.assign(icons,{
+ layers:'M12 3 2 8l10 5 10-5-10-5ZM2 12l10 5 10-5M2 16l10 5 10-5',
+ prefs:'M4 7h5m5 0h6M4 17h9m5 0h2M14 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z',
+ person:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2',
+ goal:'M5 21V4q3-2 7 0t7 0v10q-3 2-7 0t-7 0',
+ book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+ star:'m12 2 3 6 7 1-5 5 1.2 7-6.2-3.5L5.8 21 7 14 2 9l7-1Z',
+ device:'M4 4h16v12H4zM2 20h20',
+ pen:'m15 5 4 4M4 20l5-1L21 7l-4-4L5 15Z',add:'M5 12h14M12 5v14',
+ trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+ menu:'M3 6h18M3 12h18M3 18h18',arrow:'m14 5-7 7 7 7',
+ time:'M3 12a9 9 0 1 1 9 9 9 9 0 0 1-9-9M12 7v5l4 2'
+});
+const cats=[
+ ['我的偏好','prefs','#346fdb','#dceaff'],
+ ['关于我','person','#7752d1','#efeaff'],
+ ['我的目标','goal','#098977','#daf6f0'],
+ ['我的经历','book','#b87725','#fff1d9'],
+ ['最近关注','star','#bc5388','#fce7f3']
+];
+const center=id('center'),entry=id('centerEntry');
+let inCenter=false,mcTab=0,chosen=1,category='',botFilter='',term='',editing=null,nextKey=1;
+const records=[],changes=[];
+function seed(text,cat,who,from,date,pending=false){
+ const r={key:nextKey++,text,cat,to:who.map(i=>bots[i].path),from,date,pending};
+ records.push(r);changes.push({key:r.key,what:pending?'提出建议':'保存记忆',when:date,tag:r.cat})
+}
+seed('回答时先给结论，再说明理由和具体步骤。',0,[0,1,2],'久而知 · 主会话','今天 10:28');
+seed('最近在学习 Agent 的上下文管理与长期记忆。',4,[1,2],'学习助手 · 学习计划','今天 09:16');
+seed('两个月内完成个人 AI 助手的第一个桌面原型。',2,[0,1],'手动添加','昨天 20:32');
+seed('我喜欢用摄影记录旅行中的街道和建筑。',1,[],'手动添加','12 月 23 日');
+seed('学习新概念时，最好配一个可以直接运行的小例子。',0,[1],'学习助手 · 主会话','12 月 21 日');
+seed('第一次做短片时，先列分镜表让我少拍了很多重复镜头。',3,[3],'写作助手 · 短片剪辑','12 月 19 日');
+seed('每周日回顾本周的学习笔记。',2,[],'学习助手 · 每周复盘','今天 11:30',true);
+seed('阅读较长的文章时，我喜欢先看提纲。',0,[],'研究助手 · 阅读笔记','昨天 16:10',true);
+const enabledFor=r=>bots.filter(x=>r.to.includes(x.path));
+function logChange(r,what){r.date=stamp();changes.unshift({key:r.key,what,when:r.date,tag:r.cat})}
+function drawEntry(){
+ entry.innerHTML=icon('layers');el('span',entry,'个人记忆中心');
+ const count=records.filter(x=>x.pending).length;
+ if(count)el('small',entry,String(count)).title='待确认';
+ entry.classList.toggle('on',inCenter)
+}
+function mIcon(p,key){const n=el('span',p,'','row');n.innerHTML=icon(key);return n}
+function mButton(p,label,key,fn,cls='memAction'){
+ const n=btn(p,'',fn,cls);if(key)mIcon(n,key);if(label)el('span',n,label);return n
+}
+function badge(p,i){
+ const [,glyph,ink,tint]=cats[i],n=mIcon(p,glyph);n.className='stamp';n.style.setProperty('--ink',ink);n.style.setProperty('--tint',tint)
+}
+function leaveCenter(){
+ if(editing&&!discard())return false;
+ inCenter=false;center.hidden=true;q('main').classList.remove('showCenter');drawEntry();list();
+ if(active)paint();return true
+}
+function enterCenter(filter='',key=null){
+ if(inCenter){q('aside').classList.remove('show');return}
+ inCenter=true;dismiss();closeTreeMenu();q('aside').classList.remove('show');
+ q('main').classList.add('showCenter');center.hidden=false;center.classList.toggle('drill',!!key);
+ mcTab=0;term=category='';botFilter=filter;chosen=key;drawEntry();list();mDraw()
+}
+entry.onclick=()=>enterCenter();
+function promote(i){
+ const text=b.memory[i],dupe=records.find(r=>!r.pending&&r.text===text);
+ if(dupe){enterCenter('',dupe.key);mSay('已有相同记忆，原条目未移动。');return}
+ enterCenter();mEdit(null,{bot:b,index:i,text})
+}
+function discard(){
+ if(editing?.dirty&&!window.confirm('放弃尚未保存的记忆修改？'))return false;
+ editing=null;return true
+}
+function mSay(s){id('mStatus').textContent=s}
+function mReset(key=null,tab=0){
+ chosen=key;term=category=botFilter='';mcTab=tab;editing=null;
+ center.classList.toggle('drill',!!key);drawEntry();mDraw()
+}
+function mSelect(p,title,items,value,fn){
+ const n=el('select',p);n.setAttribute('aria-label',title);
+ for(const [k,v] of items){const op=el('option',n,v);op.value=k}n.value=value;
+ n.onchange=()=>fn(n);return n
+}
+function mDraw(){
+ center.replaceChildren();const top=el('div',center,'','row mtop');
+ const menu=mButton(top,'','menu',()=>q('aside').classList.add('show'),'mMenu');menu.setAttribute('aria-label','展开导航');
+ el('h1',top,'个人记忆中心','grow');
+ const local=el('div',top,'','row local');mIcon(local,'device');el('span',local,'本机演示');
+ mButton(top,'新增记忆','add',()=>{if(discard())mEdit()},'primary');
+ const tabs=el('div',center,'','row mTabs');
+ ['全部记忆','待确认','变更历史'].forEach((name,i)=>{
+  const x=btn(tabs,name,()=>{if(discard())mReset(null,i)});
+  x.setAttribute('aria-pressed',String(i===mcTab));
+  if(i!==2)el('span',x,String(records.filter(r=>Number(r.pending)===i).length),'mCount')
+ });
+ const body=el('div',center,'','mBody'),left=el('div',body,'','mLeft');
+ const f=el('div',left,'','filters'),label=el('label',f);mIcon(label,'search');
+ const finder=field(label,term,'搜索记忆内容或来源');finder.type='search';finder.id='memoryQuery';finder.setAttribute('aria-label','搜索记忆');
+ finder.oninput=()=>{term=finder.value;fillMemos()};
+ mSelect(f,'选择分类',[['','全部分类'],...cats.map(([c],i)=>[String(i),c])],category,n=>{category=n.value;fillMemos()});
+ if(mcTab===0)mSelect(f,'按 Bot 授权筛选',[['','全部可见范围'],['private','仅自己'],...bots.map(x=>[x.path,x.name])],botFilter,n=>{botFilter=n.value;fillMemos()});
+ const scroll=el('div',left,'','mList');scroll.id='memoRows';
+ const d=el('div',body,'','mDetail');d.id='memoDetail';
+ const foot=el('div',center,'','row mFoot');const status=el('span',foot,'','mMsg');status.id='mStatus';status.setAttribute('role','status');el('span',foot,'交互原型 · 刷新后恢复示例数据');
+ fillMemos()
+}
+function filtered(){
+ return records.filter(r=>(mcTab===2||Number(r.pending)===mcTab)
+ &&(category===''||r.cat===Number(category))
+ &&(!botFilter||(botFilter==='private'?!r.to.length:r.to.includes(botFilter)))
+ &&(r.text+' '+r.from).toLowerCase().includes(term.trim().toLowerCase()))
+}
+function fillMemos(){
+ const rows=id('memoRows'),matches=filtered(),scroll=rows.scrollTop;rows.replaceChildren();
+ if(mcTab===2)matches.sort((a,b)=>changes.findIndex(h=>h.key===a.key)-changes.findIndex(h=>h.key===b.key));
+ if(!matches.some(r=>r.key===chosen))chosen=matches[0]?.key??null;
+ for(const r of matches){
+  const item=btn(rows,'',()=>{if(!discard())return;chosen=r.key;center.classList.add('drill');fillMemos()},'memo');
+  item.setAttribute('aria-pressed',String(chosen===r.key));badge(item,r.cat);
+  const inner=el('span',item,'','grow');
+  el('span',inner,r.text,'txt');
+  const scope=r.pending?'尚未生效':r.to.length?r.to.length+' 个 Bot 可用':'仅自己';
+  const detail=mcTab===2?changes.find(h=>h.key===r.key).what:mcTab===1?r.from:scope;
+  el('small',inner,cats[r.cat][0]+'　·　'+detail+'　·　'+r.date)
+ }
+ rows.scrollTop=scroll;
+ if(!matches.length){
+  const emp=el('div',rows,mcTab===1&&!term&&!category?'没有待确认的建议':'没有符合条件的记忆','mEmpty');
+  el('div',emp);btn(emp,'查看全部记忆',()=>{if(discard())mReset()},'on')
+ }
+ mSay(mcTab===1?'确认前，建议不会提供给任何 Bot。':mcTab===2?'仅展示保留条目的操作记录。':'共 '+matches.length+' 条记忆');
+ if(!editing)mDetails(matches.find(r=>r.key===chosen))
+}
+function mPane(){
+ const pane=id('memoDetail');pane.replaceChildren();pane.scrollTop=0;
+ mButton(pane,'返回列表','arrow',()=>{if(discard()){center.classList.remove('drill');fillMemos()}},'row mBack');
+ return pane
+}
+function mWho(p,to,change){
+ const g=el('div',p,'','mGroup'),row=el('div',g,'','row');
+ el('h2',row,'哪些 Bot 可以使用','grow');
+ const count=el('small',row);const update=()=>count.textContent=to.length?'已授权 '+to.length+' 个':'仅自己';
+ update();el('p',g,'未选择的 Bot 无法读取此条。新建 Bot 默认无权使用。');
+ for(const x of bots){
+  const l=el('label',g,'','mWho');el('span',l,x.icon,'avatar');el('span',l,x.name,'grow');if(!x.enabled)el('small',l,'已暂停');
+  const input=el('input',l);input.type='checkbox';input.setAttribute('aria-label',x.name);input.setAttribute('role','switch');input.checked=to.includes(x.path);
+  input.onchange=()=>{if(input.checked)to.push(x.path);else to.splice(to.indexOf(x.path),1);update();change(x,input.checked)}
+ }
+}
+function mDetails(r){
+ const pane=mPane();
+ if(!r){el('div',pane,'选择一条记忆查看详情','mEmpty');return}
+ const bar=el('div',pane,'','row');badge(bar,r.cat);el('b',bar,cats[r.cat][0],'grow');
+ if(!r.pending&&mcTab===0)mButton(bar,'编辑','pen',()=>mEdit(r));
+ el('div',pane,r.text,'mText');
+ const meta=el('div',pane,'','mMeta');
+ for(const [k,v] of [['来源',r.from],['最近更新',r.date]]){el('small',meta,k);el('span',meta,v)}
+ if(mcTab===2){
+  const logs=el('div',pane,'','mGroup');el('h2',logs,'变更历史');
+  for(const h of changes.filter(h=>h.key===r.key)){
+   const item=el('div',logs,'','mLog');el('div',item,h.what);el('small',item,h.when+' · '+cats[h.tag][0])
+  }
+  btn(logs,r.pending?'处理建议':'查看记忆',()=>mReset(r.key,r.pending?1:0),'on');return
+ }
+ if(r.pending){
+  const opt=el('div',pane,'','mGroup');
+  el('h2',opt,'保存为个人记忆？');el('p',opt,'这是一条模拟建议。可先修改内容、选择 Bot，再确认保存。');
+  const act=el('div',opt,'','row');btn(act,'检查并确认',()=>mEdit(r),'primary');btn(act,'忽略',()=>removeConfirm(r,act));
+  return
+ }
+ mWho(pane,r.to,(x,allowed)=>{
+  const what=(allowed?'授权给「':'已撤回「')+x.name+(allowed?'」':'」的访问权限');
+  logChange(r,what);
+  if(!filtered().includes(r)){botFilter='';mDraw()}
+  else {const sc=pane.scrollTop;fillMemos();pane.scrollTop=sc;[...pane.querySelectorAll('input')][bots.indexOf(x)]?.focus({preventScroll:true})}
+  mSay(what)
+ });
+ const act=el('div',pane,'','row mGroup');
+ mButton(act,'变更历史','time',()=>mReset(r.key,2),'row muted');el('span',act,'','grow');
+ mButton(act,'删除','trash',()=>removeConfirm(r,act),'row warn')
+}
+function removeConfirm(r,act){
+ act.className='mGroup mConfirm';act.replaceChildren();
+ el('b',act,r.pending?'忽略此建议？':'删除此条个人记忆？');
+ el('p',act,r.pending?'这条建议不会保存。':'所有 Bot 将失去此条授权。原始会话保留，原型内的条目和操作历史将一起移除。');
+ const row=el('div',act,'','row');
+ btn(row,'取消',()=>mDetails(r));
+ btn(row,r.pending?'确认忽略':'确认删除',()=>{
+  records.splice(records.indexOf(r),1);
+  for(let i=changes.length-1;i>=0;i--)if(changes[i].key===r.key)changes.splice(i,1);
+  center.classList.remove('drill');drawEntry();fillMemos();mSay(r.pending?'已忽略建议':'已删除个人记忆')
+ },'warn');
+ act.scrollIntoView({block:'nearest'})
+}
+function mEdit(r=null,origin=null){
+ const pane=mPane();center.classList.add('drill');editing={dirty:false};
+ const form=el('div',pane,'','mForm');
+ el('h2',form,origin?'转为个人记忆':r?.pending?'确认个人记忆':r?'编辑记忆':'新增记忆');
+ if(origin)el('p',form,'保存后从「'+origin.bot.name+'」的独立记忆移除原条目，只保留一份个人记录。已预选原 Bot，可取消。原聊天和 Bot 历史保留。');
+ const name=el('label',form,'记忆内容');
+ const txt=el('textarea',name);txt.rows=3;txt.value=r?.text??origin?.text??'';txt.placeholder='例如，回答时先给结论，再说明理由';txt.setAttribute('aria-label','记忆内容');
+ const type=el('label',form,'分类');
+ const cat=mSelect(type,'记忆分类',cats.map(([c],i)=>[i,c]),String(r?.cat??0),()=>{});
+ const to=origin?[origin.bot.path]:[...(r?.to??[])];
+ mWho(form,to,()=>{editing.dirty=true});
+ form.oninput=()=>editing.dirty=true;
+ const error=el('div',form,'','warn');error.setAttribute('role','alert');
+ const act=el('div',form,'','row mGroup');act.style.justifyContent='flex-end';
+ btn(act,'取消',()=>{editing=null;if(!r)center.classList.remove('drill');fillMemos()});
+ function save(){
+  const text=txt.value.trim();
+  if(!text){error.textContent='请输入记忆内容。';txt.focus();return}
+  if(records.some(x=>x!==r&&!x.pending&&x.text===text)){error.textContent='已存在相同的个人记忆，请编辑已有条目。';txt.focus();return}
+  const dest=r??{key:nextKey++,from:origin?origin.bot.name+' · Bot 独立记忆':'手动添加'};
+  const verb=origin?'从 Bot 转入':r?.pending?'确认建议':r?'更新记忆':'新增记忆';
+  if(origin){
+   const x=origin.bot;
+   if(x.memory[origin.index]!==origin.text){error.textContent='来源已变化，请重新打开。';return}
+   x.memory.splice(origin.index,1);x.dates.splice(origin.index,1);
+   x.log.unshift({time:stamp(),action:'转为个人记忆',text:'原条目已移出 Bot 独立记忆'})
+  }
+  Object.assign(dest,{text,cat:Number(cat.value),to,pending:false});
+  if(r)records.splice(records.indexOf(r),1);
+  records.unshift(dest);logChange(dest,verb+' · '+(to.length?'授权给 '+enabledFor(dest).map(x=>x.name).join('、'):'仅自己'));
+  mReset(dest.key);mSay('已保存 · '+(to.length?to.length+' 个 Bot 可用':'仅自己'))
+ }
+ btn(act,r?.pending?'确认保存':'保存',save,'primary');
+ txt.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!e.isComposing){e.preventDefault();save()}};
+ txt.focus()
+}
+center.addEventListener('click',e=>{if(!e.target.closest('.mMenu'))q('aside').classList.remove('show')});
+document.addEventListener('keydown',e=>{
+ if(!inCenter||dlg.open||e.key!=='Escape')return;
+ if(q('aside').classList.contains('show')){q('aside').classList.remove('show');return}
+ if(editing||center.classList.contains('drill')&&window.innerWidth<=835){if(discard()){center.classList.remove('drill');fillMemos()}return}
+ leaveCenter()
+});
+drawEntry();
+
 render();
+if(location.hash==='#memory')enterCenter();
 })();
 </script></html>

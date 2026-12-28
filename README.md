@@ -52,6 +52,7 @@ An open-source, local-first personal AI agent that understands you better over t
 | [系统设置](docs/settings/README.md) | [通用](docs/settings/general.md) · [智能体](docs/settings/agents.md) · [MCP](docs/settings/mcp.md) · [技能](docs/settings/skills.md) · [设置界面原型](docs/settings/system-settings.html) |
 | [技术方案](docs/architecture.md) | 桌面架构、技术选型与评测方法 |
 | [桌面端设计](docs/desktop/README.md) | [进程与窗口](docs/desktop/README.md) · [Claude Code 执行与续聊](docs/desktop/claude-lifecycle.md) · [IPC 接口与验收](docs/desktop/ipc.md) |
+| [个人记忆中心](docs/memory/README.md) | 从 [Bot 原型](docs/bot/prototype.html) 左侧进入，管理个人记忆、待确认建议和各 Bot 的读取权限 |
 | [个人数据与多端同步](docs/data/README.md) | [本地数据模型](docs/data/model.md)、三级记忆、跨设备查看和接续计划 |
 | [八周原型计划](docs/roadmap.md) | 每周交付、验收场景和需要实测的取舍 |
 
