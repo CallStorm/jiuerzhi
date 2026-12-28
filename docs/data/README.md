@@ -1,6 +1,6 @@
 # 个人数据与多端同步
 
-[项目首页](../../README.md) · [本地数据模型](model.md) · [技术方案](../architecture.md) · [八周计划](../roadmap.md)
+[项目首页](../../README.md) · [本地数据模型](model.md) · [目录布局](storage.md) · [SQLite 规划](sqlite.md) · [技术方案](../architecture.md) · [八周计划](../roadmap.md)
 
 **目标体验**　白天在 Windows 的学习助手里记下「我在学摄影，每周日复习」。选择同步这条记忆。晚上在 Mac 登录同一账号可以接着用，手机也能看到。创建记忆的那段聊天、用过的本地照片和电脑上的操作权限可以始终留在 Windows。
 
