@@ -35,6 +35,8 @@ An open-source, local-first personal AI agent that understands you better over t
 
 个人记忆、知识和任务记录优先保存在本地，支持查看、编辑与导出。使用远程模型前，由你决定哪些资料可以发送。即使更换模型，仍能沿用自己的数据和工作进度。
 
+后续计划支持按需同步。你可以只将 Windows 上选定的记忆同步到 Mac 和手机，聊天和文件仍留在原设备。V0.1 先做好本地数据管理，不要求注册久而知账号。
+
 ## V0.1 技术路线
 
 桌面端采用 **Electron + TypeScript**。React 负责界面，Node.js 承载本地业务，进程之间通过 Electron IPC 通信。首版只接入 **Claude Code**，使用 Claude Agent SDK 的 TypeScript 版本。久而知维护自己的会话、消息、授权与文件记录，通过 SQLite、Markdown 和本地文件保存个人数据。
@@ -50,6 +52,7 @@ An open-source, local-first personal AI agent that understands you better over t
 | [系统设置](docs/settings/README.md) | [通用](docs/settings/general.md) · [智能体](docs/settings/agents.md) · [MCP](docs/settings/mcp.md) · [技能](docs/settings/skills.md) · [设置界面原型](docs/settings/system-settings.html) |
 | [技术方案](docs/architecture.md) | 桌面架构、技术选型与评测方法 |
 | [桌面端设计](docs/desktop/README.md) | [进程与窗口](docs/desktop/README.md) · [Claude Code 执行与续聊](docs/desktop/claude-lifecycle.md) · [IPC 接口与验收](docs/desktop/ipc.md) |
+| [个人数据与多端同步](docs/data/README.md) | [本地数据模型](docs/data/model.md)、三级记忆、跨设备查看和接续计划 |
 | [八周原型计划](docs/roadmap.md) | 每周交付、验收场景和需要实测的取舍 |
 
 > 模型会更迭，记忆会沉淀，理解会加深。
