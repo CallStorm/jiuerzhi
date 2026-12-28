@@ -1,6 +1,6 @@
 # 智能体配置
 
-[系统设置总览](README.md) · [交互原型](system-agents.html) · [Agent Runtime](../bot/runtime.md)
+[系统设置总览](README.md) · [统一交互原型](system-settings.html) · [Agent Runtime](../bot/runtime.md)
 
 ## 首版范围
 

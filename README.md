@@ -6,7 +6,7 @@
 
 An open-source, local-first personal AI agent that understands you better over time, remembers what matters, and grows with you.
 
-> **项目阶段** · 已提供 [Bot 交互原型](docs/bot/prototype.html)。下载 HTML 后用浏览器打开即可体验，无需安装或配置密钥。回复和工具调用为演示，刷新页面会重置数据。桌面客户端仍在设计中。
+> **项目阶段** · 已提供 [Bot 交互原型](docs/bot/prototype.html) 和 [系统设置原型](docs/settings/system-settings.html)。下载 HTML 后用浏览器打开即可体验，无需安装或配置密钥。回复和工具调用为演示，刷新页面会重置数据。桌面客户端仍在设计中。
 
 [查看界面说明与试用步骤](docs/bot/interface.md)
 
@@ -41,7 +41,7 @@ An open-source, local-first personal AI agent that understands you better over t
 | --- | --- |
 | [产品设计](docs/product.md) | 通用 Agent 的交互方式、主动行为与首版范围 |
 | [Bot 设计总览](docs/bot/README.md) | [会话](docs/bot/sessions.md) · [工作空间](docs/bot/workspace.md) · [记忆与检索](docs/bot/memory.md) · [Agent Runtime](docs/bot/runtime.md) |
-| [系统设置](docs/settings/README.md) | [智能体配置](docs/settings/agents.md) · [设置界面原型](docs/settings/system-agents.html) |
+| [系统设置](docs/settings/README.md) | [智能体](docs/settings/agents.md) · [MCP](docs/settings/mcp.md) · [技能](docs/settings/skills.md) · [设置界面原型](docs/settings/system-settings.html) |
 | [技术方案](docs/architecture.md) | 桌面架构、技术选型与评测方法 |
 | [八周原型计划](docs/roadmap.md) | 每周交付、验收场景和需要实测的取舍 |
 

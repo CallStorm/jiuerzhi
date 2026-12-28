@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>久而知 · 系统设置</title>
+<style>
+:root{color-scheme:light;--ink:#24334b;--muted:#73839a;--line:#e6ecf4;--blue:#3678e9;--pale:#edf4ff;--bg:#f5f8fc}
+*{box-sizing:border-box}
+body{margin:0;font:13px/1.5 system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff}
+.shell{display:flex;height:100vh;height:min(100dvh,720px);max-width:1320px;margin:auto;overflow:hidden;border:1px solid #dfe7f1;border-radius:13px}
+aside{width:184px;background:var(--bg);padding:16px 12px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px;flex:none}
+.brand{display:flex;gap:9px;align-items:center;font-weight:650;font-size:16px;margin-bottom:18px}
+.brand span{background:var(--blue);color:white;border-radius:8px;width:30px;height:30px;display:grid;place-items:center}
+.hint,.sub{font-size:12px;color:var(--muted)}
+.nav{background:#e4eeff;color:#2463cc;font-weight:600;border-radius:8px;padding:9px 12px;display:flex;gap:10px;align-items:center}
+.bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:13px}
+main{min-width:0;flex:1;display:flex;flex-direction:column}
+header{padding:13px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
+header b{font-size:14px}.local{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:12px}.dot{width:7px;height:7px;background:#49ac8c;border-radius:100%;flex:none}
+.content{flex:1;overflow:auto;scrollbar-width:thin;padding:16px 24px 24px}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:20px;margin:0 0 2px;letter-spacing:.1px}h3{font-size:13px;margin:0}p{margin:3px 0 0}
+.section{margin-top:20px}.sectionHead,.row{display:flex;align-items:center;gap:9px;min-width:0}.sectionHead{margin-bottom:7px}.grow{flex:1;min-width:0}
+.count{font-size:11px;color:#657891;background:#eef2f8;border-radius:6px;padding:2px 6px}
+.card{border:1px solid var(--line);border-radius:11px;background:#fff;overflow:hidden}
+.default{padding:11px 13px;background:linear-gradient(115deg,#f2f7ff,#fff 65%)}.default .row+.row{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+select,button,a.install,input{font:inherit;color:inherit;min-width:0;outline-color:var(--blue);border:1px solid var(--line);border-radius:7px;background:#fff;padding:6px 10px}
+button,a.install,select{cursor:pointer}
+button:hover,a.install:hover{background:#edf4ff;color:#215fc6;border-color:#b9d1fc}
+a.install{text-decoration:none;color:#2866cd;white-space:nowrap;font-size:12px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+select{max-width:55%;text-overflow:ellipsis}
+.search{width:150px;font-size:12px}
+.agent{padding:8px 12px;min-height:54px}.agent+.agent,.agent+.details,.details+.agent{border-top:1px solid var(--line)}
+.mark{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;font-size:14px;font-weight:700;flex:none}
+.name{font-weight:600;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.name .state{font-size:10px;font-weight:400;color:#8292a8}
+.summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toggle{width:31px;height:18px;border:0;border-radius:12px;padding:2px;background:#c5d0df;flex:none;display:flex;align-items:center}
+.toggle:after{content:"";width:14px;height:14px;background:white;border-radius:50%;box-shadow:0 1px 3px #1232}
+.toggle[aria-pressed=true]{background:var(--blue);justify-content:flex-end}
+.toggle[aria-disabled=true]{opacity:.45;cursor:default}
+.expand{border:0;background:none;padding:4px 6px;font-size:16px;color:#69819a}
+.details{background:#f8faff;padding:10px 14px 12px 53px}
+.details+.agent{border-top:1px solid var(--line)}
+.details .row+.row{margin-top:9px}.details .sub{line-height:1.5}
+.footer{margin-top:14px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:9px}
+#feedback{color:#2866cd;min-height:18px;font-size:12px}
+@media(max-width:850px){aside{width:148px;padding:12px 9px}.content{padding:12px 16px}.section{margin-top:15px}header{padding:10px 16px}}
+@media(max-width:600px){aside{display:none}.content{padding:12px}.default .row{flex-wrap:wrap}.default select{max-width:100%;width:100%}.local{font-size:11px}.search{width:110px}.agent{padding:8px}.details{padding-left:12px}}
+/* Expanded chat runtime settings */
+.runtime-title{margin-bottom:9px}
+.runtime-title .sub{margin-top:2px}
+.field{display:block;margin:8px 0}
+.field>span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.field input,.field textarea{display:block;width:100%;border:1px solid var(--line);border-radius:7px;background:white;padding:6px 9px;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink);outline-color:var(--blue);resize:vertical}
+.field textarea{min-height:35px}
+.config-row{min-height:32px;display:flex;align-items:center;gap:10px;margin:9px 0}
+.config-row>span{flex:1;color:var(--muted);font-size:12px}
+.config-row select{max-width:70%;padding:4px 8px;font-size:12px}
+.readonly{border:1px solid var(--line);border-radius:7px;background:#edf2f8;padding:7px 9px;font:12px ui-monospace,monospace;overflow-wrap:anywhere}
+.details .sub{margin-top:4px}
+.details .action{display:flex;align-items:center;gap:10px;margin-top:10px}
+.details .action a{font-size:11px}
+
+[hidden]{display:none!important}
+.settings-nav{display:flex;flex-direction:column;gap:5px}
+.settings-nav .nav{border:0;background:transparent;color:var(--muted);text-align:left;width:100%;font-size:13px}
+.settings-nav .nav[aria-current=page]{background:#e4eeff;color:#2463cc}
+.toolbar{display:flex;align-items:center;gap:7px;margin:15px 0 10px;flex-wrap:wrap}
+.toolbar .search{flex:1;max-width:250px}
+.primary{background:#3678e9;color:white;border-color:#3678e9}.primary:hover{background:#2869d7;color:white}
+.resource-row{padding:12px;gap:10px}.resource-row+.resource-row{border-top:1px solid var(--line)}
+.resource-row .summary{margin-top:4px}.resource-row .mark{width:35px;height:35px}
+.resource-row .status{font-size:11px;white-space:nowrap;color:#598477}
+.resource-row .status.off{color:#8492a3}
+.detailTitle{margin:14px 0 7px;font-size:12px;color:var(--muted)}
+.detail{background:#f7faff;padding:12px 14px;border-top:1px solid var(--line)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-grid label{display:flex;flex-direction:column;gap:4px}
+.form-grid label.full{grid-column:1/-1}.form-grid input,.form-grid textarea,.form-grid select{width:100%;max-width:100%}
+.form-grid textarea{font:12px/1.6 ui-monospace,monospace;background:white;min-height:70px;border:1px solid var(--line);border-radius:7px;padding:7px;resize:vertical;color:var(--ink)}
+.form-grid .label{font-size:12px;color:#667891}
+.tabs{display:flex;gap:4px;background:#edf2fa;border-radius:8px;padding:3px;margin:8px 0}
+.tabs button{border:0;background:none;flex:1}.tabs button.active{background:white;box-shadow:0 1px 5px #172a4810;color:#326bd1}
+.notice{background:#f1f6fe;border:1px solid #e4edfb;border-radius:9px;padding:9px;margin:10px 0;color:#627690;font-size:12px}
+.error{color:#be394d;font-size:12px}.danger{color:#c33b4f}
+.preview{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.7 ui-monospace,monospace;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;max-height:180px;overflow:auto}
+#resourcePage .row .grow{overflow-wrap:anywhere}
+@media(max-width:600px){aside{display:block;width:92px;padding:8px}.brand{font-size:12px;gap:4px}.brand span{width:23px;height:23px}.settings-nav .nav{padding:8px 4px;font-size:11px}.bottom{display:none}.form-grid{grid-template-columns:1fr}.resource-row{flex-wrap:wrap}.resource-row .grow{min-width:100px}.toolbar .search{min-width:80px}.local{display:none}}
+
+#resourceDialog{border:1px solid #e3eaf5;border-radius:16px;width:min(600px,94vw);max-height:88vh;padding:0;box-shadow:0 14px 60px #132e5e32;color:var(--ink);background:white;overflow:auto}
+#resourceDialog::backdrop{background:#24385835}
+.modalHead{padding:13px 18px;border-bottom:1px solid #edf1f6;position:sticky;top:0;z-index:1;background:white}
+.modalHead b{font-size:16px}
+.modalBody{padding:16px 18px 18px}
+.modalBody .form-grid{margin-top:16px}
+.modalBody .modalActions{margin-top:18px;justify-content:flex-end;flex-wrap:wrap}
+.modalBody .modalActions button{padding:7px 14px}
+button:disabled{opacity:.45;cursor:default}
+.headers{margin:8px 0;gap:6px}
+.headers input{width:44%;flex:1}
+.mini{font-size:11px;padding:5px 7px}
+.toolBox{border:1px solid #e3eaf4;background:white;border-radius:8px;margin:6px 0;padding:8px 10px}
+.toolName{text-align:left;background:transparent;border:none;padding:0;font-weight:600;font-family:ui-monospace,monospace}
+.fileLink{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:6px;font:12px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}
+.dropzone{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 12px;gap:8px;background:#f7faff;border:1px dashed #b0c9f6;border-radius:12px;text-align:center;margin-bottom:14px}
+.dropzone.drag{border-color:#3978ed;background:#e7f0ff}
+.uploadMark{display:grid;place-items:center;width:43px;height:43px;border-radius:12px;background:#e4eeff;color:#3978ed;font-size:25px}
+.linkButton{border:0;background:transparent;color:#2866cd;padding:4px}
+.fileGrid{display:grid;grid-template-columns:minmax(105px,32%) minmax(0,1fr);gap:10px;margin-top:14px}
+.fileList{border:1px solid var(--line);border-radius:9px;background:#f6f9fe;padding:5px;max-height:350px;overflow:auto}
+.fileTab{display:block;width:100%;font:11px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;text-align:left;background:transparent;border:0;padding:7px}
+.fileTab.active{background:#e4eeff;color:#2866cd}
+.fileArea{display:block;width:100%;height:255px;resize:vertical;outline-color:#3678e9;border:1px solid var(--line);border-radius:8px;background:#fbfcff;color:var(--ink);padding:9px;font:12px/1.7 ui-monospace,monospace;margin-top:6px}
+@media(max-width:420px){.modalBody{padding:10px}.fileGrid{grid-template-columns:1fr}.fileList{max-height:90px}}
+
+.resourceMark{border:0;padding:0}
+.resourceName{display:block;text-align:left;border:0;background:none;padding:2px 0;min-width:0}
+.resourceName:hover{background:transparent;color:#2361c8}
+#resourceDialog.viewModal{width:min(575px,94vw);max-height:90vh}
+#resourceDialog.viewModal .modalHead{border-bottom:0;padding:10px 16px 0}
+#resourceDialog.viewModal .modalHead b{font-weight:500;font-size:12px;color:#8290a4}
+#resourceDialog.viewModal .modalBody{display:flex;flex-direction:column;min-height:min(495px,72vh);padding:12px 20px 17px}
+.detailMark{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;font-size:25px;margin-bottom:10px}
+.detailName{margin:0 0 10px}
+.detailName h2{font-size:17px;line-height:1.4;overflow-wrap:anywhere;margin:0}
+.description{margin-bottom:12px}
+.description .sub{font-size:13px;line-height:1.75;color:#728198}
+.clamped{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.description .linkButton{float:right;padding:0 2px}
+.detailHeading{margin:10px 0 7px}
+.operationList{border:1px solid #e0e8f3;border-radius:10px;background:#f8faff;overflow:hidden}
+.operation{padding:11px 12px;overflow-wrap:anywhere}
+.operation+.operation{border-top:1px solid #e2e9f3}
+.operation b{font-weight:600;font-size:12px}
+.operation p{line-height:1.65;margin-top:5px;color:#73829a}
+.operation .toolDetails{padding:7px;border-top:1px solid #e2e9f3;margin-top:9px}
+.grantBox{margin-top:8px;font-size:12px;color:#677a97;padding:7px 0}
+.grantBox summary{cursor:pointer}
+.grantBox .row{padding:5px 0}
+.grantBox button{margin-top:5px}
+.detailFooter{border-top:1px solid #edf1f6;margin-top:auto;padding-top:12px;flex:none;position:relative}
+.detailMenu{position:relative}
+.detailMenu .more{background:#f4f7fc;min-width:36px;font-weight:600}
+.detailPopover{position:absolute;right:0;bottom:calc(100% + 6px);border:1px solid #e4eaf3;border-radius:10px;box-shadow:0 5px 18px #24395a20;min-width:130px;background:white;padding:5px;z-index:2}
+.menuItem{display:block;width:100%;text-align:left;border:0;padding:8px 10px}
+.detailFooter>button{min-width:56px}
+.deleteConfirm{margin-bottom:5px;overflow-wrap:anywhere}
+.skillHolder{display:flex;gap:9px;flex:1;min-height:0;margin-bottom:7px}
+.skillPreview{border:1px solid #e0e8f3;border-radius:10px;background:#f8faff;padding:13px;min-width:0;flex:1;max-height:340px;overflow:auto;scrollbar-width:thin;overflow-wrap:anywhere}
+.skillPreview .mdBody{font-size:13.5px;line-height:1.75;color:#28394c}
+.mdBody h2{font-size:17px;margin:9px 0 10px}.mdBody h3{font-size:15px;margin:12px 0 8px}.mdBody h4{font-size:13px;margin:12px 0 7px}
+.mdBody p{margin:8px 0}.mdBody ul,.mdBody ol{padding-left:23px;margin:9px 0}.mdBody li{margin:5px 0}
+.mdBody code{font:12px ui-monospace,monospace;padding:2px 4px;background:#e9edf4;border-radius:4px}
+.mdCode{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,monospace;background:#edf2fa;padding:9px;border-radius:7px;margin:5px 0}
+.viewFileList{width:33%;flex:none;border:1px solid #e2e9f3;border-radius:9px;background:white;max-height:340px;overflow:auto;padding:3px}
+.previewPath{margin-bottom:6px}
+.skillPreview .fileArea{height:210px}
+@media(max-width:420px){#resourceDialog.viewModal .modalBody{padding:10px 12px}.skillHolder{flex-direction:column}.viewFileList{width:100%;max-height:80px}.skillPreview{max-height:280px}}
+.renameSkill{border:1px solid transparent;padding:4px 7px;font-size:15px;color:#667e9e}.renameSkill:hover{border-color:#dbe7f9;background:#eaf2ff;color:#2866cd}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside><div class="brand"><span>知</span>久而知</div><div class="hint">系统设置</div><div class="settings-nav"><button class="nav" data-page="agents" aria-current="page">◈　智能体</button><button class="nav" data-page="mcp">⌘　MCP</button><button class="nav" data-page="skills">✦　技能</button></div><div class="bottom sub">本机环境<br>个人工作空间</div></aside>
+<main>
+<header><b>系统设置 <span class="hint">　/　</span> <span id="currentPage">智能体</span></b><span class="local"><i class="dot"></i>本机 · 示例环境</span></header>
+<div class="content"><div class="wrap"><div id="agentsPage">
+<h1>智能体</h1><p class="hint">管理 Bot 可使用的智能体。所有智能体统一通过聊天界面使用。</p>
+<section class="section"><div class="sectionHead"><h3>新 Bot 默认配置</h3></div>
+<div class="card default">
+<div class="row"><div class="grow"><b>默认智能体</b><p class="sub">创建 Bot 时采用，可在 Bot 设置中修改。</p></div><select id="defaultAgent" aria-label="默认智能体"></select></div>
+<div class="row"><div class="grow"><b>默认权限</b><p class="sub">用于继承系统权限的智能体。</p></div><select id="permission" aria-label="默认权限"><option value="ask">请求批准</option><option value="full">完全访问</option></select></div>
+</div></section>
+<section class="section"><div class="sectionHead"><h3>已安装</h3><span class="count" id="installedCount"></span><span class="grow"></span><button id="refresh">⟳　刷新检测</button></div><div class="card" id="installed"></div></section>
+<section class="section"><div class="sectionHead"><h3>可安装</h3><span class="count" id="availableCount"></span><span class="grow"></span><input class="search" id="query" placeholder="搜索智能体…" aria-label="搜索可安装智能体"></div><div class="card" id="available"></div></section>
+<div class="footer"><div id="feedback" role="status"></div>安装、更新均打开对应的官方页面，由你自行操作。完成后返回刷新检测。此原型使用示例检测结果，不会读取本机环境或启动程序。</div>
+</div><div id="resourcePage" hidden></div></div></div></main>
+</div>
+<dialog id="resourceDialog" aria-label="资源配置"></dialog>
+<script>
+(()=>{'use strict';
+const $=s=>document.getElementById(s);
+const agents=[
+{id:'claude',name:'Claude Code',mark:'✳',bg:'#fff0e6',fg:'#b66b44',installed:true,on:true,adapter:'Claude Agent SDK',command:'claude',model:'default',effort:'default',args:'',env:'',desc:'已检测 · 聊天适配',url:'https://code.claude.com/docs/en/quickstart'},
+{id:'deepseek',name:'DeepSeek Harness',mark:'DS',bg:'#e8efff',fg:'#456dd7',installed:true,on:true,adapter:'ACP',command:'dsh',desc:'已检测 · 聊天适配',url:'https://github.com/deepseek-ai/deepseek-harness'}
+];
+let chosen='claude',permission='ask',expanded=new Set();
+function make(t,p,v,klass){const n=document.createElement(t);n.textContent=v||'';if(klass)n.className=klass;p.appendChild(n);return n}
+function btn(p,t,fn,cls){const n=make('button',p,t,cls);n.type='button';n.onclick=fn;return n}
+function tell(v){$('feedback').textContent=v}
+function permissionText(value){return value==='full'?'完全访问':'请求批准'}
+function defaults(){
+ const enabled=agents.filter(a=>a.installed&&a.on);
+ if(!enabled.some(a=>a.id===chosen))chosen=enabled[0]?.id||'';
+ const node=$('defaultAgent');node.replaceChildren();
+ if(!enabled.length){const opt=make('option',node,'暂无可用智能体');opt.value='';node.disabled=true}else{
+ node.disabled=false;for(const a of enabled){const opt=make('option',node,a.name);opt.value=a.id}
+ }node.value=chosen;
+}
+function runtimeSettings(panel,a){
+ const heading=make('div',panel,'','runtime-title');
+ make('b',heading,'聊天运行时');
+ make('p',heading,'使用本机安装的版本 · '+a.adapter,'sub');
+ function change(key,value){a[key]=value;tell('已更新 '+a.name+' 的示例配置。')}
+ function input(label,key,placeholder,multi=false){
+  const holder=make('label',panel,'','field');make('span',holder,label);
+  const n=make(multi?'textarea':'input',holder);
+  if(!multi)n.type='text';else n.rows=2;
+  n.value=a[key]||'';n.placeholder=placeholder;n.setAttribute('aria-label',a.name+' '+label);
+  n.oninput=()=>{change(key,n.value)}
+ }
+ function select(label,key,options,defaultValue){
+  const r=make('label',panel,'','config-row');make('span',r,label);
+  const n=make('select',r);n.setAttribute('aria-label',a.name+' '+label);
+  for(const [v,t] of options){const o=make('option',n,t);o.value=v}
+  n.value=a[key]||defaultValue;n.onchange=()=>change(key,n.value)
+ }
+ const access=()=>select('权限','permission',[['inherit','继承系统 · '+permissionText(permission)],['ask','请求批准'],['full','完全访问']],'inherit');
+ if(a.id==='claude'){
+  input('命令','command','claude 或完整可执行文件路径');
+  select('模型','model',[['default','智能体默认'],['sonnet','Sonnet'],['opus','Opus'],['haiku','Haiku']],'default');
+  select('推理强度','effort',[['default','默认'],['low','低'],['medium','中'],['high','高']],'default');
+  access();
+  input('启动参数','args','无附加参数',true);
+  input('环境变量','env','无默认环境变量（每行 KEY=VALUE）',true);
+  make('p',panel,'可自定义供聊天运行时使用的可执行文件、启动参数与环境变量。模型和推理选项为示例；原型中请勿填写密钥。','sub');
+ }else{
+  access();
+  input('命令','command','dsh 或完整可执行文件路径');
+  const f=make('div',panel,'','field');make('span',f,'聊天启动参数（固定）');make('div',f,'--profile acp','readonly');
+  make('p',panel,'聊天通过 ACP 运行。若 dsh 不在 PATH 中，可填写可执行文件的完整路径。权限由适配器根据所选策略传递。','sub')
+ }
+}
+function draw(){
+ defaults();
+ const installed=agents.filter(a=>a.installed),available=agents.filter(a=>!a.installed);
+ $('installedCount').textContent=installed.length+' 已检测';
+ $('availableCount').textContent=available.length+' 个';$('query').hidden=!available.length;
+ for(const [host,items] of [[$('installed'),installed],[$('available'),available.filter(a=>a.name.toLowerCase().includes($('query').value.trim().toLowerCase()))]]){
+ host.replaceChildren();
+ if(!items.length){make('div',host,host===$('available')&&!available.length?'当前支持的智能体均已检测到。':'没有匹配的智能体','agent sub');continue}
+ for(const a of items){
+ const row=make('div',host,'','agent row');const mark=make('span',row,a.mark,'mark');mark.style.background=a.bg;mark.style.color=a.fg;
+ const info=make('div',row,'','grow');const title=make('div',info,a.name,'name');
+ if(a.id===chosen)make('span',title,'默认','state');make('div',info,a.installed?(a.on?'已启用':'已停用')+' · '+a.adapter:a.desc,'summary sub');
+ if(a.installed){
+ const update=make('a',row,'更新','install');update.href=a.url;update.target='_blank';update.rel='noopener noreferrer';update.title='打开 '+a.name+' 官方页面，自行更新';update.setAttribute('aria-label','更新 '+a.name+'（打开官方页面）');
+ const toggle=btn(row,'',()=>{a.on=!a.on;draw();tell(a.name+(a.on?' 已启用':' 已停用。已有会话保留，停用后不可新建运行。'))},'toggle');
+ toggle.setAttribute('aria-pressed',String(a.on));toggle.setAttribute('aria-label',(a.on?'停用':'启用')+' '+a.name);
+ }else{const link=make('a',row,'安装 ↗','install');link.href=a.url;link.target='_blank';link.rel='noopener noreferrer'}
+ const exp=btn(row,expanded.has(a.id)?'⌄':'›',()=>{expanded.has(a.id)?expanded.delete(a.id):expanded.add(a.id);draw()},'expand');exp.setAttribute('aria-expanded',String(expanded.has(a.id)));exp.setAttribute('aria-label',a.name+' 的配置');
+ if(expanded.has(a.id)){
+ const panel=make('div',host,'','details');
+ if(a.installed)runtimeSettings(panel,a);
+ else make('p',panel,'安装完成后返回本页刷新检测。需通过聊天协议兼容性检查后才可启用。','sub');
+ const action=make('div',panel,'','action');
+ const aLink=make('a',action,'官方文档 ↗','install');aLink.href=a.url;aLink.target='_blank';aLink.rel='noopener noreferrer';
+ }
+ }
+ }
+}
+$('defaultAgent').onchange=e=>{chosen=e.target.value;draw();tell('已更新新 Bot 的默认智能体。')};
+$('permission').onchange=e=>{permission=e.target.value;draw();tell('已更新默认权限。此原型不会执行任何本机操作。')};
+$('query').oninput=draw;
+$('refresh').onclick=()=>{draw();tell('模拟检测完成。示例安装状态保持不变。')};
+draw();
+})();
+</script>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), root=$('resourcePage'), names={agents:'智能体',mcp:'MCP',skills:'技能'};
+const bots=['久而知','学习助手','研究助手','写作助手'];
+let page='agents',expanded=null,filter='',serial=10,flash='',selectedTool=null,selectedFile=null;
+const mcp=[
+{id:1,name:'local-notes',desc:'搜索与读取本地笔记',url:'http://localhost:8765/mcp',headers:[],on:true,bots:['学习助手'],sample:true,status:'示例已连接',tools:[{name:'search_notes',description:'按关键词搜索笔记，返回匹配的标题和摘要。',params:{query:{type:'string',description:'搜索关键词'},limit:{type:'integer',description:'最大返回条数'}},required:['query']},{name:'read_note',description:'读取指定笔记的文本。',params:{note_id:{type:'string',description:'笔记标识'}},required:['note_id']}]},
+{id:2,name:'web-research',desc:'网页资料查询',url:'https://example.invalid/mcp',headers:[],on:false,bots:[],sample:true,status:'未检测',tools:[{name:'search_web',description:'查询网页资料。',params:{query:{type:'string',description:'查询内容'}},required:['query']}]}
+];
+function skill(id,name,desc,content,files,bots){return {id,name,desc,files:[{path:'SKILL.md',text:'---\nname: '+name+'\ndescription: '+desc+'\n---\n'+content},...files],on:true,bots,source:'本地示例'}}
+const skills=[
+skill(3,'article-summary','提取文章的核心观点、证据和待思考问题','# 文章精读\n1. 识别文章来源与主题。\n2. 提炼观点，并标注原文依据。\n3. 提出两个值得继续研究的问题。',[{path:'references/reading-guide.md',text:'# 精读指南\n记录来源、观点和证据。区分已核实事实与作者判断。'}],['学习助手']),
+skill(4,'weekly-review','整理本周进展并形成下周行动计划','# 每周复盘\n汇总本周进展、未完成事项及下周计划。',[],['久而知'])
+];
+function el(tag,p,t='',cls=''){const n=document.createElement(tag);n.textContent=t;n.className=cls;p.appendChild(n);return n}
+function button(p,t,fn,cls=''){const n=el('button',p,t,cls);n.type='button';n.onclick=fn;return n}
+function field(p,t,tag,value='',placeholder='',full=false){const l=el('label',p,'',full?'full':'');el('span',l,t,'label');const n=el(tag,l);n.value=value;n.placeholder=placeholder;n.setAttribute('aria-label',t);return n}
+function say(t){flash=t;const n=$('resourceStatus');if(n)n.textContent=t}
+function go(p){page=p;expanded=null;filter='';selectedFile=null;selectedTool=null;flash='';$('agentsPage').hidden=p!=='agents';root.hidden=p==='agents';$('currentPage').textContent=names[p];document.querySelectorAll('[data-page]').forEach(n=>n.dataset.page===p?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current'));if(p!=='agents')draw();document.querySelector('.content').scrollTop=0}
+document.querySelectorAll('[data-page]').forEach(n=>n.onclick=()=>go(n.dataset.page));
+function data(){return page==='mcp'?mcp:skills}
+function toggle(p,a){const b=button(p,'',()=>{a.on=!a.on;if(page==='mcp')a.status=a.on?'待检测':'未启用';draw()},'toggle');b.setAttribute('aria-pressed',String(a.on));b.setAttribute('aria-label',(a.on?'停用 ':'启用 ')+a.name)}
+const modal=$('resourceDialog');
+function show(title){modal.classList.remove('viewModal');modal.replaceChildren();const head=el('div',modal,'','row modalHead');el('b',head,title,'grow');button(head,'×',()=>modal.close(),'expand');const body=el('div',modal,'','modalBody');if(!modal.open)modal.showModal();return body}
+function actions(body,submitText,fn){const row=el('div',body,'','row modalActions');button(row,'取消',()=>modal.close());return button(row,submitText,fn,'primary')}
+function draw(){
+ root.replaceChildren();const isM=page==='mcp';el('h1',root,names[page]);el('p',root,isM?'管理通过 URL 接入的 MCP 服务器。':'导入和维护可复用的技能目录。','hint');
+ const bar=el('div',root,'','toolbar');const search=el('input',bar,'','search');search.placeholder=isM?'搜索 MCP…':'搜索技能…';search.value=filter;search.oninput=()=>{filter=search.value;listDraw()};
+ el('span',bar,'','grow');button(bar,isM?'＋ 添加 MCP':'↑ 导入技能',()=>isM?mcpForm():skillImport(),'primary');
+ const head=el('div',root,'','sectionHead'),ct=el('span',head,'','count');el('span',head,'','grow');
+ const list=el('div',root,'','card');function listDraw(){list.replaceChildren();const hits=data().filter(a=>[a.name,a.desc].some(t=>t.toLowerCase().includes(filter.toLowerCase())));ct.textContent=data().length+' 已添加 · '+data().filter(a=>a.on).length+' 已启用';for(const a of hits)row(list,a,isM);if(!hits.length)el('div',list,'暂无匹配项','agent sub')}
+ listDraw();const foot=el('div',root,'','footer');const status=el('div',foot,flash);status.id='resourceStatus';status.setAttribute('role','status');el('div',foot,'交互原型 · MCP 工具为示例，未连接真实服务器。技能在内存中查看或修改，刷新后重置，不执行脚本。');
+}
+function row(p,a,isM){
+ const r=el('div',p,'','resource-row row');const open=()=>isM?mcpViewer(a):fileViewer(a);
+ const mark=button(r,isM?'⌘':'✦',open,'mark resourceMark');mark.style.background=isM?'#e9f0ff':'#eee9ff';mark.style.color=isM?'#3975cf':'#7e61b0';mark.setAttribute('aria-label','查看 '+a.name);
+ const main=button(r,'',open,'grow resourceName');el('div',main,a.name,'name');el('div',main,(isM?'HTTP · '+a.url:a.source+' · '+a.desc),'summary sub');
+ el('span',r,a.on?(isM?a.status:'已启用'):'已停用','status'+(a.on?'':' off'));
+ toggle(r,a);const exp=button(r,'›',open,'expand');exp.setAttribute('aria-label','详情 '+a.name);
+}
+function detailHead(body,a,isM,onRename){
+ const mark=el('div',body,isM?'⌘':'✦','detailMark');mark.style.background=isM?'#edf3ff':'#f0eaff';mark.style.color=isM?'#3975cf':'#7e61b0';
+ const r=el('div',body,'','row detailName');el('h2',r,a.name,'grow');if(!isM&&onRename){const edit=button(r,'✎',onRename,'expand renameSkill');edit.title='编辑技能名称';edit.setAttribute('aria-label','编辑技能名称')}const t=button(r,'',()=>{a.on=!a.on;if(isM)a.status=a.on?'待检测':'未启用';set();draw()},'toggle');
+ function set(){t.setAttribute('aria-pressed',String(a.on));t.setAttribute('aria-label',(a.on?'停用 ':'启用 ')+a.name)}
+ set();
+}
+function expandableDescription(body,text){
+ if(!text)return;const r=el('div',body,'','description');const p=el('p',r,text,'clamped sub');
+ if(text.length>85){const b=button(r,'展开',()=>{const collapsed=p.className.includes('clamped');p.className=collapsed?'sub':'clamped sub';b.textContent=collapsed?'收起':'展开'},'mini linkButton')}
+}
+function grants(body,a){
+ const h=el('details',body,'','grantBox');el('summary',h,'Bot 使用权限 · '+a.bots.length+' 个');
+ for(const b of bots){const l=el('label',h,'','row');const n=el('input',l);n.type='checkbox';n.checked=a.bots.includes(b);n.onchange=()=>{a.bots=n.checked?[...a.bots,b]:a.bots.filter(x=>x!==b);h.children[0].textContent='Bot 使用权限 · '+a.bots.length+' 个';say('已更新授权列表')};el('span',l,b)}
+}
+function detailsFooter(body,a,isM,edit,extra){
+ const footer=el('div',body,'','detailFooter row');el('span',footer,'','grow');
+ const menu=el('div',footer,'','detailMenu');const pop=el('div',menu,'','detailPopover');pop.hidden=true;
+ if(extra)button(pop,extra.label,()=>{pop.hidden=true;extra.fn()},'menuItem');
+ let confirm=null;button(pop,'删除',()=>{pop.hidden=true;if(confirm)return;confirm=el('div',body,'','notice deleteConfirm');el('span',confirm,'确认从系统列表移除 '+a.name+'？');const row=el('div',confirm,'','row');button(row,'取消',()=>{confirm.remove();confirm=null});button(row,'确认删除',()=>{const arr=isM?mcp:skills;arr.splice(arr.indexOf(a),1);modal.close();flash='已移除 '+a.name;draw()},'danger')},'menuItem danger');
+ const more=button(menu,'···',()=>pop.hidden=!pop.hidden,'more');more.setAttribute('aria-label','更多操作');
+ button(footer,'编辑',edit);
+}
+function viewModal(title){
+ const body=show(title);modal.classList.add('viewModal');return body
+}
+function mcpViewer(a){
+ const body=viewModal('MCP 连接器');detailHead(body,a,true);expandableDescription(body,a.desc);
+ const heading=el('div',body,'','row detailHeading');el('b',heading,'包含的操作','grow');el('span',heading,a.sample?a.tools.length+' 个 · 示例':'待发现','count');
+ if(!a.sample)el('div',body,'尚未取得工具列表。正式客户端连接成功后自动发现。','notice');
+ else {
+  const list=el('div',body,'','operationList');
+  a.tools.forEach((tool,i)=>{const box=el('div',list,'','operation');const head=el('div',box,'','row');el('b',head,(i+1)+'. '+tool.name,'grow');const nested=el('div',box);el('p',nested,tool.description,'sub');
+  const panel=el('div',nested,'','toolDetails');panel.hidden=true;
+  const toggle=button(head,'详情',()=>{panel.hidden=!panel.hidden;toggle.textContent=panel.hidden?'详情':'收起'},'mini');
+  el('div',panel,'输入参数','detailTitle');for(const [k,v] of Object.entries(tool.params)){const r=el('div',panel,'','row');el('b',r,k,'grow');el('span',r,v.type+(tool.required.includes(k)?' · 必填':''),'sub');el('p',panel,v.description,'sub')}
+  el('div',panel,'JSON Schema','detailTitle');el('pre',panel,JSON.stringify({type:'object',properties:tool.params,required:tool.required},null,2),'preview')
+  })
+ }
+ const config=el('details',body,'','grantBox');el('summary',config,'连接信息');el('p',config,'HTTP · '+a.url,'sub');if(a.headers.length)el('p',config,'Headers · '+a.headers.map(h=>h.key).join('、')+'（值已隐藏）','sub');
+ const detectStatus=el('p',config,'','sub');button(config,'检测连接',()=>{if(!a.on){detectStatus.textContent='请先启用此 MCP。';return}a.status=a.sample?'示例已连接':'未实际连接';say(a.sample?'示例检测完成。':'本原型无法检测真实连接。');detectStatus.textContent=a.sample?'示例检测完成，未连接实际服务。':'本原型未连接真实服务器。';draw()},'mini');
+ grants(body,a);detailsFooter(body,a,true,()=>mcpForm(a));
+}
+function mcpForm(a){
+ const body=show(a?'编辑 MCP':'添加 MCP');el('p',body,'通过 HTTP URL 配置服务器。','hint');
+ const g=el('div',body,'','form-grid');
+ const name=field(g,'服务器名称 *','input',a?.name||'','请输入名称'),transport=field(g,'传输类型','select');const http=el('option',transport,'HTTP');http.value='http';transport.value='http';
+ const url=field(g,'服务器 URL *','input',a?.url||'','https://mcp.example.com/mcp',true);
+ const desc=field(g,'描述（选填）','input',a?.desc||'','用途',true);
+ el('h3',body,'自定义 Headers').style.marginTop='16px';const list=el('div',body);let rows=(a?.headers||[]).map(h=>({...h}));if(!rows.length)rows.push({key:'',value:''});
+ function drawHeaders(){list.replaceChildren();rows.forEach(h=>{const r=el('div',list,'','row headers');const k=el('input',r,'','grow');k.placeholder='Header 名称';k.value=h.key;k.setAttribute('aria-label','Header 名称');k.oninput=()=>h.key=k.value;const v=el('input',r,'','grow');v.type='password';v.autocomplete='off';v.placeholder='Header 值';v.value=h.value;v.setAttribute('aria-label','Header 值');v.oninput=()=>h.value=v.value;button(r,'删除',()=>{rows=rows.filter(x=>x!==h);drawHeaders()},'mini')})}
+ drawHeaders();button(body,'＋ 添加 Header',()=>{rows.push({key:'',value:''});drawHeaders()},'mini');
+ el('p',body,'仅支持 Streamable HTTP。原型中请勿输入真实密钥，Header 值不会发送或写入文件。','sub');
+ const err=el('p',body,'','error');err.setAttribute('role','alert');
+ actions(body,'保存',()=>{
+  const n=name.value.trim(),u=url.value.trim();
+  if(!n){err.textContent='请填写服务器名称。';return}
+  if(mcp.some(x=>x!==a&&x.name.toLowerCase()===n.toLowerCase())){err.textContent='服务器名称已存在。';return}
+  try{const parsed=new URL(u);if(!['http:','https:'].includes(parsed.protocol)||parsed.username||parsed.password)throw Error()}catch{err.textContent='请输入有效 HTTP(S) URL，凭据请使用 Headers。';return}
+  const headers=[],seen=new Set();for(const h of rows){const k=h.key.trim();if(!k&&!h.value)continue;if(!/^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/.test(k)||/[\r\n]/.test(h.value)||seen.has(k.toLowerCase())){err.textContent='Header 名称无效或重复。';return}seen.add(k.toLowerCase());headers.push({key:k,value:h.value})}
+  const config={name:n,desc:desc.value.trim(),url:u,headers,status:'待检测',sample:false,tools:[]};
+  if(a)Object.assign(a,config);else mcp.push({...config,id:++serial,on:false,bots:[]});
+  expanded=a?.id||serial;selectedTool=null;filter='';modal.close();flash='MCP 配置已保存。未实际连接。';draw()
+ })
+}
+
+const maxSize=25*1024*1024,maxFiles=1500;
+function cleanPath(path){const p=path.replace(/\\/g,'/');if(!p||p.startsWith('/')||/^[A-Za-z]:/.test(p)||p.split('/').some(x=>x==='..'||x==='.')||p.includes('\0'))throw Error('压缩包包含不安全路径');return p}
+function decodeText(bytes){try{const t=new TextDecoder('utf-8',{fatal:true}).decode(bytes);return t.includes('\0')?null:t}catch{return null}}
+async function zipFiles(file){
+ if(file.size>maxSize)throw Error('原型限制 ZIP 大小为 25 MB');
+ const bytes=new Uint8Array(await file.arrayBuffer()),v=new DataView(bytes.buffer);let e=-1;
+ for(let p=bytes.length-22;p>=Math.max(0,bytes.length-65557);p--)if(v.getUint32(p,true)===0x06054b50&&p+22+v.getUint16(p+20,true)===bytes.length){e=p;break}
+ if(e<0)throw Error('不是有效的 ZIP 文件');
+ const n=v.getUint16(e+10,true),offset=v.getUint32(e+16,true),size=v.getUint32(e+12,true);if(n>maxFiles||offset+size>e||v.getUint16(e+4,true)||v.getUint16(e+6,true))throw Error('不支持分卷、ZIP64 或过多文件');
+ let pos=offset,total=0;const out=[];
+ for(let i=0;i<n;i++){
+  if(pos+46>e||v.getUint32(pos,true)!==0x02014b50)throw Error('ZIP 目录损坏');
+  const flags=v.getUint16(pos+8,true),method=v.getUint16(pos+10,true),packed=v.getUint32(pos+20,true),unpacked=v.getUint32(pos+24,true),nl=v.getUint16(pos+28,true),extra=v.getUint16(pos+30,true),comment=v.getUint16(pos+32,true),local=v.getUint32(pos+42,true);
+  if(pos+46+nl+extra+comment>e)throw Error('ZIP 目录损坏');
+  const path=cleanPath(new TextDecoder().decode(bytes.subarray(pos+46,pos+46+nl)));pos+=46+nl+extra+comment;
+  if(path.endsWith('/')||path.startsWith('__MACOSX/')||path.endsWith('/.DS_Store')||path==='.DS_Store')continue;
+  total+=unpacked;if(total>maxSize||flags&1||![0,8].includes(method)||local+30>offset||v.getUint32(local,true)!==0x04034b50)throw Error('ZIP 超限、已加密或压缩格式不支持');
+  const start=local+30+v.getUint16(local+26,true)+v.getUint16(local+28,true);if(start+packed>offset)throw Error('ZIP 文件内容损坏');
+  let data=bytes.subarray(start,start+packed);
+  if(method===8){
+   if(typeof DecompressionStream==='undefined')throw Error('当前浏览器不支持 ZIP 解压，请选择文件夹');
+   const reader=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();const chunks=[];let count=0;
+   try{for(;;){const {done,value}=await reader.read();if(done)break;count+=value.length;if(count>unpacked||count>maxSize)throw Error('ZIP 解压体积超限');chunks.push(value)}}finally{await reader.cancel().catch(()=>{})}
+   data=new Uint8Array(count);let cursor=0;for(const chunk of chunks){data.set(chunk,cursor);cursor+=chunk.length}
+  }
+  if(data.length!==unpacked)throw Error('ZIP 文件长度异常');
+  out.push({path,bytes:data,text:decodeText(data)})
+ }return out
+}
+async function browserFiles(files){
+ if(files.length===1&&/\.zip$/i.test(files[0].name))return zipFiles(files[0]);
+ if(files.length>maxFiles||files.reduce((n,f)=>n+f.size,0)>maxSize)throw Error('原型限制 1500 个文件和 25 MB');
+ return Promise.all(files.map(async f=>{const bytes=new Uint8Array(await f.arrayBuffer());return {path:cleanPath(f.relativePath||f.webkitRelativePath||f.name),bytes,text:decodeText(bytes)}}))
+}
+function manifestMeta(body){
+ const front=body?.replace(/^\uFEFF/,'').match(/^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/);if(!front)throw Error('SKILL.md 需要 YAML frontmatter');
+ const get=k=>{let m=front[1].match(new RegExp('^'+k+':[ \\t]*(.*)(?:\\r)?$','m'));if(!m)return '';let t=m[1].trim();if(/^[>|][+-]?$/.test(t)){const tail=front[1].slice(m.index+m[0].length);t=(tail.match(/^(?:\r?\n[ \t]+[^\r\n]*)+/)?.[0]||'').trim().replace(/\s+/g,' ')}return t.replace(/^(['"])([\s\S]*)\1$/,'$2').trim()};
+ const name=get('name'),desc=get('description');if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)||!desc)throw Error('SKILL.md 需包含有效的 name 和 description');return {name,desc}
+}
+function bundle(files){
+ const filtered=files.filter(f=>!f.path.startsWith('__MACOSX/')&&!f.path.endsWith('/.DS_Store')&&f.path!=='.DS_Store');
+ const roots=filtered.filter(f=>f.path==='SKILL.md'||f.path.endsWith('/SKILL.md')).sort((a,b)=>a.path.split('/').length-b.path.split('/').length);
+ if(!roots.length)throw Error('文件夹或 ZIP 内缺少 SKILL.md');
+ const base=roots[0].path.slice(0,-8);if(roots.length!==1)throw Error('一次请导入一个技能目录');
+ const selected=filtered.filter(f=>f.path.startsWith(base)).map(f=>({...f,path:f.path.slice(base.length)}));
+ if(new Set(selected.map(f=>f.path.toLowerCase())).size!==selected.length)throw Error('技能目录包含重复文件名');
+ const meta=manifestMeta(selected.find(f=>f.path==='SKILL.md')?.text);
+ if(skills.some(s=>s.name===meta.name))throw Error('已存在同名技能');
+ return {...meta,files:selected,source:'本地导入'}
+}
+async function droppedItems(items){
+ const out=[];let count=0,bytes=0;
+ async function walk(e,prefix=''){
+  if(e.isFile){const f=await new Promise((res,rej)=>e.file(res,rej));count++;bytes+=f.size;if(count>maxFiles||bytes>maxSize)throw Error('原型导入容量超限');Object.defineProperty(f,'relativePath',{value:prefix+e.name});out.push(f)}
+  else if(e.isDirectory){const r=e.createReader();for(;;){const entries=await new Promise((res,rej)=>r.readEntries(res,rej));if(!entries.length)break;for(const child of entries)await walk(child,prefix+e.name+'/')}}
+ }
+ const entries=Array.from(items||[]).map(i=>i.webkitGetAsEntry?.()).filter(Boolean);if(!entries.length)return null;for(const e of entries)await walk(e);return out
+}
+function skillImport(){
+ const body=show('导入技能');const drop=el('div',body,'','dropzone');el('div',drop,'⇧','uploadMark');el('b',drop,'拖拽技能文件夹或 ZIP 至此');const row=el('div',drop,'','row');row.style.justifyContent='center';
+ const folder=el('input',drop);folder.type='file';folder.setAttribute('webkitdirectory','');folder.multiple=true;folder.hidden=true;
+ const file=el('input',drop);file.type='file';file.accept='.zip,.md';file.hidden=true;
+ button(row,'选择文件夹',()=>folder.click(),'linkButton');el('span',row,'/','sub');button(row,'选择文件',()=>file.click(),'linkButton');
+ el('p',body,'• 文件夹或 ZIP 需包含 SKILL.md。也可导入单个 SKILL.md。','sub');el('p',body,'• SKILL.md 需要 YAML 格式的 name 与 description。','sub');
+ const status=el('div',body,'','notice');status.hidden=true;let pending=null,sequence=0;
+ const save=actions(body,'导入',()=>{if(!pending)return;skills.push({...pending,id:++serial,on:false,bots:[]});expanded=serial;filter='';modal.close();flash='已导入 '+pending.name+'，默认停用。';draw()});save.disabled=true;
+ async function load(source){const seq=++sequence;pending=null;save.disabled=true;status.hidden=false;status.className='notice';status.textContent='正在读取技能…';try{const result=bundle(await browserFiles(await source));if(seq!==sequence||!modal.open)return;pending=result;status.textContent=result.name+' · '+result.files.length+' 个文件';save.disabled=false}catch(e){if(seq!==sequence||!modal.open)return;status.className='notice error';status.textContent=e.message||String(e)}}
+ folder.onchange=()=>load(Array.from(folder.files));file.onchange=()=>load(Array.from(file.files));drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};drop.ondragleave=()=>drop.classList.remove('drag');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');const fallback=Array.from(e.dataTransfer.files);const entries=droppedItems(e.dataTransfer.items);load(entries.then(x=>x||fallback))}
+}
+// Render a readable, safe Markdown preview without interpreting HTML or scripts.
+function markdown(p,source){
+ const text=(source||'').replace(/^(?:\uFEFF)?---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/,'');let code=null,list=null,paragraph=null;
+ function inline(parent,t){for(const part of t.split(/(`[^`]+`|\*\*[^*]+\*\*)/g)){if(part.startsWith('`')&&part.endsWith('`'))el('code',parent,part.slice(1,-1));else if(part.startsWith('**')&&part.endsWith('**'))el('b',parent,part.slice(2,-2));else parent.appendChild(document.createTextNode(part))}}
+ for(const line of text.split(/\r?\n/)){
+  if(line.startsWith('```')){if(code){code=null}else{code=el('pre',p,'','mdCode')}list=null;paragraph=null;continue}
+  if(code){code.textContent+=line+'\n';continue}
+  const heading=line.match(/^(#{1,6})\s+(.*)$/), bullet=line.match(/^\s*([-*+] |\d+[.)] )(.*)$/);
+  if(heading){list=null;paragraph=null;const h=el(heading[1].length===1?'h2':heading[1].length===2?'h3':'h4',p);inline(h,heading[2]);continue}
+  if(bullet){paragraph=null;const tag=/^\d/.test(bullet[1])?'ol':'ul';if(!list||list.tagName?.toLowerCase()!==tag)list=el(tag,p);inline(el('li',list),bullet[2]);continue}
+  list=null;if(!line.trim()){paragraph=null;continue}if(!paragraph)paragraph=el('p',p);else paragraph.appendChild(document.createTextNode(' '));inline(paragraph,line)
+ }
+}
+function renameSkill(a,path){
+ const body=show('修改技能名称');const form=el('div',body,'','form-grid');const n=field(form,'技能名称','input',a.name,'例如 article-summary',true);
+ el('p',body,'修改后同步更新 SKILL.md 中的 name 字段。名称使用小写字母、数字与连字符。','sub');
+ const error=el('p',body,'','error');error.setAttribute('role','alert');
+ const row=el('div',body,'','row modalActions');button(row,'取消',()=>fileViewer(a,path));
+ function save(){
+  try{const name=n.value.trim();if(name.length>64||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name))throw Error('请输入 1–64 个字符的有效技能名称。');
+   if(skills.some(s=>s!==a&&s.name===name))throw Error('该技能名称已存在。');
+   const file=a.files.find(f=>f.path==='SKILL.md');if(!file||typeof file.text!=='string')throw Error('无法读取 SKILL.md');
+   const source=file.text;const header=source.match(/^(?:\uFEFF)?---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/);if(!header)throw Error('SKILL.md 缺少 YAML frontmatter');
+   const raw=header[1],next=raw.replace(/^name:[ \t]*([^\r\n]*)(?:((?:\r?\n[ \t]+[^\r\n]*)+))?/m,(all,value,continuation)=>'name: '+name+(/^[>|][+-]?$/.test(value.trim())?'':(continuation||'')));
+   const text=header[0].replace(raw,()=>next)+source.slice(header[0].length);const meta=manifestMeta(text);if(meta.name!==name)throw Error('无法更新名称字段。');
+   file.text=text;file.bytes=new TextEncoder().encode(text);Object.assign(a,meta);filter='';flash='已更新技能名称';draw();fileViewer(a,path);
+  }catch(e){error.textContent=e.message}
+ }
+ button(row,'保存',save,'primary');n.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();save()}};n.focus();n.select()
+}
+function fileViewer(a,path='SKILL.md'){
+ const body=viewModal('技能详情');detailHead(body,a,false,()=>{if(editing){say('请先保存或取消文件编辑');const n=el('p',preview,'请先保存或取消当前文件修改。','error');return}renameSkill(a,f.path)});expandableDescription(body,a.desc);
+ const holder=el('div',body,'','skillHolder');const list=el('div',holder,'','viewFileList');list.hidden=true;
+ const preview=el('div',holder,'','skillPreview');let f=a.files.find(f=>f.path===path)||a.files[0],editing=false;
+ function renderFile(){
+  list.replaceChildren();for(const file of a.files){const b=button(list,file.path,()=>{if(editing)return;f=file;renderFile()},'fileTab'+(file===f?' active':''));b.title=file.path}
+  preview.replaceChildren();
+  if(f.path!=='SKILL.md'||!list.hidden)el('p',preview,f.path,'sub previewPath');
+  if(f.text===null){el('p',preview,'二进制文件 · '+(f.bytes?.length||0)+' 字节，原型仅展示文件信息。','notice');return}
+  if(!editing){const area=el('div',preview,'','mdBody');if(/\.md$/i.test(f.path))markdown(area,f.text);else el('pre',area,f.text,'mdCode');return}
+  const editor=el('textarea',preview,'','fileArea');editor.value=f.text;editor.setAttribute('aria-label','文件内容');const error=el('p',preview,'','error');const buttons=el('div',preview,'','row modalActions');
+  button(buttons,'取消',()=>{editing=false;renderFile()});
+  button(buttons,'保存修改',()=>{
+   try{if(f.path==='SKILL.md'){const meta=manifestMeta(editor.value);if(skills.some(s=>s!==a&&s.name===meta.name))throw Error('技能名称已存在');Object.assign(a,meta)}
+   f.text=editor.value;f.bytes=new TextEncoder().encode(f.text);say('已保存 '+f.path);fileViewer(a,f.path)}catch(e){error.textContent=e.message}
+  },'primary')
+ }
+ renderFile();grants(body,a);
+ detailsFooter(body,a,false,()=>{if(f.text===null){const t=el('p',preview,'该文件暂不支持文本修改。','sub');return}if(!editing){editing=true;renderFile()}},{label:'查看技能目录',fn:()=>{if(editing)return;list.hidden=!list.hidden;renderFile()}});
+}
+
+})();
+
+</script>
+</body></html>

@@ -28,6 +28,7 @@
 | 原始文件、附件和生成结果如何管理？ | [工作空间与文件](bot/workspace.md) |
 | 如何保存、检索、纠正和删除记忆？ | [记忆与检索](bot/memory.md) |
 | 如何执行任务、压缩上下文和恢复进度？ | [Agent Runtime](bot/runtime.md) |
+| 如何管理本机智能体、MCP 和技能，避免重复配置？ | [系统设置](settings/README.md) |
 
 ## 如何持续改进
 
