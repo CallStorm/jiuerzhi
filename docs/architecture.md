@@ -28,7 +28,7 @@
 
 后续按用户选择同步业务记录和文件。首个跨端目标是 Windows 上选定的记忆能在 Mac 和手机查看。具体范围见[多端同步](data/README.md)与[本地数据模型](data/model.md)。首版不建设云服务。
 
-[存储目录设计](data/storage.md)区分应用内部数据、Bot 工作区与外部目录引用。[SQLite 分阶段规划](data/sqlite.md)列出 25 张候选业务表，V0.0.1 先验证其中 8 张。Drizzle ORM 和 Drizzle Kit 为候选方案，驱动、ORM 与迁移工具在桌面打包验证后分别确定。
+[存储目录设计](data/storage.md)区分应用内部数据、Bot 工作区与外部目录引用。[SQLite 分阶段规划](data/sqlite.md)列出 26 张候选业务表，V0.0.1 先验证其中 9 张。Drizzle ORM 和 Drizzle Kit 为候选方案，驱动、ORM 与迁移工具在桌面打包验证后分别确定。
 
 ## 代码如何分工
 
@@ -71,3 +71,17 @@
 依次比较直接关键词、全文索引、全文索引加查询扩展。在真实失败案例中重复出现语义遗漏时，再将向量召回作为对照。用同一资料和问题比较正确来源命中、最终答案、误提醒、延迟、模型调用成本，保留可复现的失败样本。
 
 重点追踪用户纠正之后行为是否改善。未打开的提醒没有明确反馈，不能据此自动修改长期偏好。
+
+
+## 设计参考与取舍
+
+参考 Cherry Studio v2.2.12 的设计，以下链接固定到该版本，方便实现时复核。久而知的首版范围以[实施清单](engineering/first-release.md)为准。
+
+| 参考 | 久而知的决定 |
+| --- | --- |
+| [Claude 适配器](https://github.com/CherryHQ/cherry-studio/blob/v2.2.12/packages/agent-runtime-claude-code/README.md) | [运行时边界](engineering/README.md)沿用共享契约，先用 Claude Code 和测试替身验证，不拆独立发布包 |
+| [会话架构](https://github.com/CherryHQ/cherry-studio/blob/v2.2.12/docs/dev/references/ai/agent-session-architecture.md) | [原生上下文交接](desktop/claude-lifecycle.md)保留产品历史，一次只使用一个有效绑定 |
+| [消息存储](https://github.com/CherryHQ/cherry-studio/blob/v2.2.12/src/main/data/db/schemas/agentSessionMessage.ts)与[消息树](https://github.com/CherryHQ/cherry-studio/blob/v2.2.12/docs/dev/references/chat/message-tree.md) | [消息按块保存](data/sqlite.md)，首版按时间线展示。独立专题已有单独会话，暂缓消息分叉和版本树 |
+| [记忆](https://github.com/CherryHQ/cherry-studio/blob/v2.2.12/docs/dev/references/memory/overview.md) | [个人记忆中心](memory/engine.md)保留可更正的授权记录，先验证文本召回效果 |
+| [文件服务](https://github.com/CherryHQ/cherry-studio/blob/v2.2.12/docs/dev/references/file/architecture.md) | [目录树](bot/workspace.md)按需展开，浏览、观察和写入分别校验 |
+| [数据库](https://github.com/CherryHQ/cherry-studio/blob/v2.2.12/docs/dev/references/data/database-construction.md) | 用同一组迁移与恢复用例比较直接 SQL 和 Drizzle，再决定是否增加依赖 |

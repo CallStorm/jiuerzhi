@@ -17,7 +17,8 @@
 | 消息与执行 | `messageId, runId, sessionId, generation` | 一次执行绑定来源会话与设备。同步执行状态不会创建新的执行 |
 | 记忆 | `memoryId, ownerId, scope, botId?, sessionId?, generation?` | 记录适用范围、正文、来源、确认状态、版本和删除状态。引用的 Bot 与会话需属于同一所有者 |
 | 文件 | `fileId, ownerId, botId, sessionId?` | 可携带逻辑名称、相对位置、版本。设备路径表单独维护实际位置和可用性 |
-| 原生会话绑定 | `deviceId, sessionId, generation` | 本机额外核对运行时、账号配置、授权、工作目录和上下文覆盖位置，绑定不上传 |
+| 消息内容块 | `partId, messageId, partIndex` | 按父消息继承归属与删除范围，块顺序独立于流式事件序号 |
+| 原生会话绑定 | `bindingId, deviceId, sessionId, generation, runtime` | 本机额外核对运行时、账号配置、授权、工作目录和上下文覆盖位置，绑定不上传 |
 
 未来一个云账号可关联多个经过确认的本地来源。下载同一 Bot 时沿用源对象 ID，不能为每个接收设备重新建一个 Bot。来源设备只说明记录从哪里产生，不决定谁能读取。
 

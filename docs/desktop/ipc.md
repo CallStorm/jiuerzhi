@@ -16,14 +16,16 @@ type Send = Scope & {
 type RunState = 'queued' | 'running' | 'waiting' | 'cancelling'
   | 'completed' | 'failed' | 'cancelled' | 'interrupted'
 type Change = Scope & { runId: string; seq: number } & (
-  | { kind: 'text'; messageId: string; append: string }
+  | { kind: 'text'; messageId: string; partId: string; partIndex: number; append: string }
   | { kind: 'state'; state: RunState }
   | { kind: 'approval'; requestId: string; summary: string; expiresAt: number }
   | { kind: 'artifact'; artifactId: string; name: string }
 )
 type Snapshot = Scope & {
   seq: number
-  messages: Array<{ id: string; role: 'user' | 'assistant'; text: string }>
+  messages: Array<{ id: string; runId: string; role: 'user' | 'assistant'; parts: Array<{
+    partId: string; partIndex: number; type: 'text'; text: string
+  }> }>
   runs: Array<{ runId: string; state: RunState }>
   approvals: Array<{ runId: string; requestId: string; summary: string; expiresAt: number }>
   artifacts: Array<{ runId: string; artifactId: string; name: string }>
@@ -48,6 +50,8 @@ interface ChatBridge {
 2. 主进程将短时文本增量合并后，按会话代次分配连续的 `seq`。在同一事务里更新消息投影、执行状态和最新序号。提交后按顺序推送，审批与终态前先提交剩余文本。数据库写入失败时停止派发新的副作用，界面明确提示未保存。
 3. 窗口先订阅并暂存增量，再请求同一事务视图下的快照。渲染快照后，丢弃该代次所有不大于快照序号的事件，连续应用剩余事件。发现缺口或代次不一致时重新读取快照。切换视图后丢弃旧请求的迟到响应。
 4. 不在当前会话的事件只更新对应摘要、未读和待办。重新打开页面、切回会话或恢复焦点时重新核对快照。主会话重置成功后清空旧视图并取新代次快照。组件卸载时解除监听。
+
+文本事件按 `messageId + partId` 追加，首次出现时按 `partIndex` 建块。`seq` 用于会话事件去重。块位置冲突时重新获取快照。执行状态从 `runs` 读取，审批和产物仍走独立接口。
 
 ## 边界与错误
 
