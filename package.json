@@ -1,0 +1,37 @@
+{
+  "name": "jiuerzhi",
+  "version": "0.0.1",
+  "private": true,
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "tsc --noEmit && electron-vite build",
+    "test": "vitest run",
+    "pack": "pnpm build && electron-builder --dir"
+  },
+  "build": {
+    "appId": "app.jiuerzhi.desktop",
+    "productName": "久而知",
+    "files": [
+      "out/**/*"
+    ]
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "electron": "^42",
+    "electron-builder": "^26",
+    "electron-vite": "^5",
+    "jsdom": "^27.4.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9",
+    "vite": "^7",
+    "vitest": "^4"
+  }
+}
