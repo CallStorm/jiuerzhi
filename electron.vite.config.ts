@@ -1,2 +1,16 @@
 import { defineConfig } from "electron-vite";
-export default defineConfig({ main: {}, preload: {}, renderer: {} });
+import { resolve } from "node:path";
+export default defineConfig({
+  main: {
+    build: {
+      rollupOptions: {
+        input: {
+          index: resolve("src/main/index.ts"),
+          worker: resolve("src/runtime/claude-code/worker.ts"),
+        },
+      },
+    },
+  },
+  preload: {},
+  renderer: {},
+});

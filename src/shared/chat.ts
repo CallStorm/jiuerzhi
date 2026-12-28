@@ -20,10 +20,14 @@ export type Message = {
 export type Snapshot = Scope & {
   seq: number;
   messages: Message[];
-  runs: { runId: string; state: "running" | "completed" | "cancelled" }[];
+  runs: {
+    runId: string;
+    state: "running" | "completed" | "cancelled" | "failed";
+  }[];
 };
 export interface Bridge {
   version(): Promise<string>;
+  runtime(): Promise<string>;
   snapshot(s: Scope): Promise<Snapshot>;
   send(r: Request): Promise<string>;
   stop(r: z.infer<typeof stop>): Promise<boolean>;

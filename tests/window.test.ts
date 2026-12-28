@@ -10,6 +10,7 @@ it("renders two sessions and stops the original reply", async () => {
   let notify: (s: Snapshot) => void = () => {};
   window.desktop = {
     version: async () => "0.0.1",
+    runtime: async () => "本地模拟",
     subscribe: (fn) => {
       notify = fn;
       return () => {

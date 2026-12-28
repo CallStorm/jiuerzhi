@@ -21,6 +21,7 @@ function App() {
   const [data, set] = useState<Partial<Record<Id, Snapshot>>>({});
   const [draft, edit] = useState({ home: "", study: "" });
   const [version, show] = useState("");
+  const [runtime, setRuntime] = useState("");
   const [error, warn] = useState("");
   const pending = useRef(false);
   const end = useRef<HTMLDivElement>(null);
@@ -33,6 +34,7 @@ function App() {
     const off = api.subscribe(apply);
     Promise.all([
       api.version().then(show),
+      api.runtime().then(setRuntime),
       ...ids.map((i) => api.snapshot(scope(i)).then(apply)),
     ]).catch(() => warn("无法读取桌面状态，请重新启动。"));
     return off;
@@ -78,18 +80,27 @@ function App() {
             {busy === i ? " ···" : ""}
           </button>
         ))}
-        <footer>本地模拟　v{version}</footer>
+        <footer>
+          {runtime || "检测中…"}
+          <br />
+          久而知 v{version}
+        </footer>
       </aside>
       <main>
         <header>
           {titles[id]}
-          <small>仅本次运行保留</small>
+          <small>应用历史仅本次有效</small>
         </header>
         <section>
           {!s?.messages.length && (
             <article>
               <b>久</b>
-              <h2>今天想聊点什么？</h2>发送一条消息，试试切换会话或停止回复。
+              <h2>今天想聊点什么？</h2>
+              {runtime === "未检测到 Claude Code"
+                ? "请确认终端能运行 claude --version，然后重启久而知。"
+                : runtime.startsWith("Claude Code")
+                  ? "消息将发送到本机 Claude Code 配置的服务。"
+                  : "发送一条消息，试试切换会话或停止回复。"}
             </article>
           )}
           {s?.messages.map((m) => (
@@ -97,7 +108,15 @@ function App() {
               {m.parts.map((p) => p.text).join("")}
             </p>
           ))}
-          {s?.runs.at(-1)?.state === "cancelled" && <small>已停止生成</small>}
+          {s?.runs.at(-1)?.state === "cancelled" && (
+            <small>已停止生成，下一条消息将新开上下文</small>
+          )}
+          {s?.runs.at(-1)?.state === "failed" && (
+            <small role="alert">
+              Claude Code
+              请求失败，请检查本机模型配置、网络和登录状态。下一条消息将新开上下文。
+            </small>
+          )}
           <div ref={end} />
         </section>
         {error && <small role="alert">{error}</small>}
@@ -126,7 +145,12 @@ function App() {
                 : "Shift + Enter 换行"}
             </small>
             <button
-              disabled={!s || (busy ? busy !== id : !draft[id].trim())}
+              disabled={
+                !runtime ||
+                runtime === "未检测到 Claude Code" ||
+                !s ||
+                (busy ? busy !== id : !draft[id].trim())
+              }
               onClick={submit}
             >
               {busy === id ? "停止" : "发送 ↑"}

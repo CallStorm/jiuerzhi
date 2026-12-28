@@ -2,6 +2,7 @@ import { contextBridge, ipcRenderer } from "electron";
 import type { Bridge, Snapshot } from "../shared/chat";
 const bridge: Bridge = {
   version: () => ipcRenderer.invoke("version"),
+  runtime: () => ipcRenderer.invoke("runtime"),
   snapshot: (s) => ipcRenderer.invoke("snapshot", s),
   send: (r) => ipcRenderer.invoke("send", r),
   stop: (r) => ipcRenderer.invoke("stop", r),

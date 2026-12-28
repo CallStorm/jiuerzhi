@@ -1,9 +1,15 @@
-import { app, BrowserWindow, ipcMain } from "electron";
+import { mkdirSync } from "node:fs";
+import { detect } from "../runtime/claude-code/detector";
+import { app, utilityProcess, BrowserWindow, ipcMain } from "electron";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { scope, send, stop, type Scope } from "../shared/chat";
 import { Chat } from "../core/chat";
 
+const mock = process.env.JIUERZHI_RUNTIME === "mock";
+const binary = mock ? Promise.resolve(undefined) : detect();
+const bindings = new Map<string, string>();
+let cancel: (() => void) | undefined;
 const chat = new Chat();
 let win: BrowserWindow | null = null;
 let timer: ReturnType<typeof setInterval> | undefined;
@@ -26,13 +32,74 @@ function handle(name: string, fn: (value: unknown) => unknown) {
     return fn(value);
   });
 }
+handle("runtime", async () => {
+  const bin = await binary;
+  return mock
+    ? "本地模拟"
+    : bin
+      ? "Claude Code " + bin.version
+      : "未检测到 Claude Code";
+});
 handle("version", () => app.getVersion());
 handle("snapshot", (v) => chat.snapshot(scope.parse(v)));
-handle("send", (v) => {
+handle("send", async (v) => {
   const req = send.parse(v);
+  const bin = await binary;
+  if (!mock && !bin) throw Error("MISSING");
   const { runId, fresh } = chat.start(req);
   if (!fresh) return runId;
   publish(req);
+  if (bin) {
+    const cwd = join(app.getPath("userData"), "bots", "default");
+    const resume = bindings.get(req.sessionId);
+    bindings.delete(req.sessionId);
+    try {
+      mkdirSync(cwd, { recursive: true });
+      const child = utilityProcess.fork(join(__dirname, "worker.js"), [], {
+        stdio: "ignore",
+      });
+      let closed = false;
+      const timeout = setTimeout(() => finish(), 180000);
+      function finish(id?: string, stopped = false) {
+        if (closed) return;
+        closed = true;
+        clearTimeout(timeout);
+        cancel = undefined;
+        if (
+          !stopped &&
+          chat.update(req, runId, { end: id ? "completed" : "failed" })
+        ) {
+          if (id) bindings.set(req.sessionId, id);
+          publish(req);
+        }
+        if (!id && child.pid) child.postMessage("abort");
+        const reap = setTimeout(() => child.kill(), id ? 100 : 3000);
+        child.once("exit", () => clearTimeout(reap));
+      }
+      cancel = () => finish(undefined, true);
+      child.once("exit", () => {
+        if (!closed) finish();
+      });
+      child.once("error", () => finish());
+      child.on("message", (m) => {
+        if (closed) return;
+        if (typeof m?.text === "string") {
+          if (chat.update(req, runId, { append: m.text })) publish(req);
+        } else finish(typeof m?.id === "string" ? m.id : undefined);
+      });
+      child.postMessage({
+        path: bin.path,
+        node: bin.node,
+        text: req.text,
+        cwd,
+        resume,
+      });
+    } catch {
+      cancel?.();
+      if (chat.update(req, runId, { end: "failed" })) publish(req);
+    }
+    return runId;
+  }
   const pieces = Array.from(
     "收到「" +
       Array.from(req.text).slice(0, 45).join("") +
@@ -55,6 +122,7 @@ handle("stop", (v) => {
   const req = stop.parse(v);
   if (!chat.update(req, req.runId, { end: "cancelled" })) return false;
   clearInterval(timer);
+  cancel?.();
   publish(req);
   return true;
 });
@@ -88,4 +156,7 @@ app.whenReady().then(() => {
 app.on("window-all-closed", () => {
   if (process.platform !== "darwin") app.quit();
 });
-app.on("before-quit", () => clearInterval(timer));
+app.on("before-quit", () => {
+  clearInterval(timer);
+  cancel?.();
+});

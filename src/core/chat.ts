@@ -52,7 +52,7 @@ export class Chat {
   update(
     s: Scope,
     id: string,
-    event: { append: string } | { end: "cancelled" | "completed" },
+    event: { append: string } | { end: "cancelled" | "completed" | "failed" },
   ) {
     if (this.active?.runId !== id || this.active.sessionId !== s.sessionId)
       return false;
