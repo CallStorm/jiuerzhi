@@ -20,6 +20,8 @@
 
 基础应用不引入 Python、FastAPI、Tauri 或独立 HTTP / WebSocket 服务。用户不用另起后端。外部 HTTP MCP 是按需连接的工具服务。将来确有依赖 Python 的扩展，仅由该扩展声明运行条件。
 
+进程边界、关窗和退出策略见[桌面端设计](desktop/README.md)。发送、取消、审批和重载恢复见[IPC 接口](desktop/ipc.md)。
+
 ## 代码如何分工
 
 以下为建议目录，尚未生成应用代码。先在同一个工程中按模块隔离。

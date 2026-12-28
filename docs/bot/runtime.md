@@ -2,6 +2,8 @@
 
 [Bot 设计总览](README.md) · [会话与消息归属](sessions.md) · [工作空间与文件](workspace.md) · [记忆与检索](memory.md)
 
+桌面实现建议见 [Claude Code 执行与续聊](../desktop/claude-lifecycle.md)，包括产品会话与原生 ID 的绑定、排队、审批、取消和异常恢复。
+
 ## 会话与执行
 
 每个 Bot 有且仅有一条主会话，可以有多个专题会话。两种会话共用一套执行逻辑。用户看到的会话可以持续多年，每次请求模型时只组装本轮需要的内容。[会话设计](sessions.md) 定义了界面行为与数据边界。
