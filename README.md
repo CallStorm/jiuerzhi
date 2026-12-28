@@ -50,6 +50,7 @@ An open-source, local-first personal AI agent that understands you better over t
 | [产品设计](docs/product.md) | 通用 Agent 的交互方式、主动行为与首版范围 |
 | [Bot 设计总览](docs/bot/README.md) | [会话](docs/bot/sessions.md) · [工作空间](docs/bot/workspace.md) · [记忆与检索](docs/bot/memory.md) · [Agent Runtime](docs/bot/runtime.md) |
 | [系统设置](docs/settings/README.md) | [通用](docs/settings/general.md) · [智能体](docs/settings/agents.md) · [MCP](docs/settings/mcp.md) · [技能](docs/settings/skills.md) · [设置界面原型](docs/settings/system-settings.html) |
+| [工程架构与开发入口](docs/engineering/README.md) | [开发规范](docs/engineering/development.md) · [V0.0.1 实施清单](docs/engineering/first-release.md) · [AI 协作约定](AGENTS.md) |
 | [技术方案](docs/architecture.md) | 桌面架构、技术选型与评测方法 |
 | [桌面端设计](docs/desktop/README.md) | [进程与窗口](docs/desktop/README.md) · [Claude Code 执行与续聊](docs/desktop/claude-lifecycle.md) · [IPC 接口与验收](docs/desktop/ipc.md) |
 | [个人记忆中心](docs/memory/README.md) | 从 [Bot 原型](docs/bot/prototype.html) 左侧进入，管理个人记忆、待确认建议和各 Bot 的读取权限 |

@@ -1,0 +1,37 @@
+# Development dependencies and generated outputs
+node_modules/
+.pnpm-store/
+.vite/
+*.tsbuildinfo
+/out/
+/dist/
+/release/
+/coverage/
+/playwright-report/
+/test-results/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.local.env
+.claude/settings.local.json
+*.p12
+*.pfx
+*.key
+
+# Local runs and disposable test data
+/.jiuerzhi/
+/.local-data/
+/.tmp/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.log
+
+# OS metadata
+.DS_Store
+Thumbs.db
